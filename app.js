@@ -1,0 +1,112 @@
+const projects = {
+  korea: { title: 'Korea', group: 'milestones', images: photos.korea, document: 'scientific-achievement.pdf', copy: 'Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp · June 2023.' },
+  robotics: { title: 'Robotics workshop', group: 'milestones', images: photos.robotics, copy: 'Building, wiring and testing small robots together.' },
+  putrajaya: { title: 'Putrajaya Robotik Games', group: 'milestones', document: 'putrajaya.pdf', cover: 'putrajaya-cover.webp', copy: 'Speed Sumo · Malaysia' },
+  anggatron: { title: 'Anggatron', group: 'tech', mark: 'Anggatron', copy: 'Robotics and IoT project.' },
+  meshtastic: { title: 'LoRa Meshtastic', group: 'tech', mark: 'LoRa', copy: 'LoRa Meshtastic · Robotics and IoT.' },
+  pipetin: { title: 'Pipetin', group: 'tech', mark: 'Pipetin', copy: 'Robotics and IoT project.' },
+  muleserver: { title: 'muleserver', group: 'tech', mark: '>_', copy: 'Server project.' },
+  websites: { title: 'Websites', group: 'tech', mark: '</>', copy: 'This portfolio brings a Penpot design into the browser as a single interactive document.' },
+  campus: { title: 'Jelajah Kampus', group: 'photography', images: photos.campus, copy: 'Scenes from Jelajah Kampus.' },
+  santunan: { title: 'Santunan', group: 'photography', images: photos.santunan, copy: 'A selection from the Santunan event.' },
+  street: { title: 'Street photography', group: 'photography', images: photos.street, copy: 'A street gathering documented across three frames.' },
+  personal: { title: 'Personal project', group: 'audio', images: photos.personal, copy: 'Personal music work and guitar imagery.' },
+  agony: { title: 'Agony', group: 'audio', cover: photos.quincent.at(-1), images: [photos.quincent.at(-1)], track: 'agony.mp3', copy: 'A single by Quincent.' },
+  seandainya: { title: 'Seandainya', group: 'audio', images: photos.quincent.slice(0,-1), track: 'seandainya.mp3', copy: 'A cover by Quincent.' }
+};
+const groups = { tech: 'Tech', photography: 'Photography and Editing', audio: 'Audio and Music' };
+const mainLinks = ['about','milestones','projects','cv'];
+const valid = new Set(['home','menu',...mainLinks,...Object.keys(groups)]);
+const stage = document.querySelector('#stage');
+const modal = document.querySelector('#detail');
+const story = document.querySelector('#story');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let board = null;
+let current = '';
+let activeProject = '';
+let closeTimer;
+let lastCard;
+const link = (id,label,cls='') => `<a href="#${id}" class="${cls}">${label}</a>`;
+const portrait = '<img class="portrait" src="assets/portrait.webp" alt="Black-and-white portrait of Maulana Putra Wibawa">';
+const socialLinks = [
+ ['instagram','Instagram','https://www.instagram.com/maulanaputra4444/','maulanaputra4444'],
+ ['whatsapp','WhatsApp','https://wa.me/6281389303662','+62 813 8930 3662'],
+ ['mail','Email','mailto:maulanaputra4444@gmail.com','maulanaputra4444@gmail.com']
+];
+function controls(id) {
+ const inGroup = Object.hasOwn(groups,id);
+ const siblings = inGroup ? Object.keys(groups) : mainLinks;
+ const next = siblings[(siblings.indexOf(id)+1)%siblings.length];
+ return `<nav class="controls" aria-label="Board navigation">${link('menu','menu')}<a class="arrow" href="#${inGroup?'projects':'menu'}" aria-label="Back to ${inGroup?'projects':'menu'}">‹</a><a class="arrow" href="#${next}" aria-label="Next board: ${groups[next]||next}">›</a></nav>`;
+}
+function tile(href,title,image,mark='') {
+ const visual = image ? `<img src="assets/${image}" alt="">` : `<span aria-hidden="true" class="typecover">${mark.replaceAll('<','&lt;')}</span>`;
+ return link(href, visual+`<span class="caption">${title}</span>`,'card');
+}
+function records(group) { return Object.entries(projects).filter(([,p])=>p.group===group); }
+function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
+function content(id) {
+ if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong>portofolio</strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
+ if(id==='menu') return link('home','back to home','return')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}.webp" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,x)).join('')}</nav>`;
+ if(id==='about') return controls(id)+portrait+`<article><h1>about</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
+ if(id==='projects') return controls(id)+`<div class="inner"><h1>projects</h1><div class="tiles">${Object.entries(groups).map(([key,label],i)=>tile(key,label,[photos.robotics[7],photos.campus[1],photos.personal.at(-1)][i])).join('')}</div></div>`;
+ if(id==='milestones') return controls(id)+`<div class="inner"><h1>milestones</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
+ if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
+ return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
+}
+function closeDetail(){
+ if(!modal.open||modal.classList.contains('leaving')) return;
+ modal.querySelector('audio')?.pause();
+ modal.classList.add('leaving');
+ closeTimer=setTimeout(()=>{modal.close();modal.classList.remove('leaving');story.replaceChildren();if(lastCard?.isConnected)lastCard.focus({preventScroll:true});},reduced.matches?0:210);
+}
+function showDetail(key){
+ clearTimeout(closeTimer);modal.classList.remove('leaving');
+ const p=projects[key];
+ lastCard=board.querySelector(`a[href="#${current}/${key}"]`);
+ story.innerHTML=`<h2 id="detail-title">${p.title}</h2><p>${p.copy}</p>`+
+ (p.track?`<audio controls preload="none" aria-label="${p.title}" src="assets/${p.track}"></audio>`:'')+
+ (p.document?`<object class="document" data="assets/${p.document}" type="application/pdf"><a href="assets/${p.document}" download>Download certificate</a></object>`:'')+
+ (p.images?`<div class="gallery">${p.images.map((im,i)=>`<img loading="lazy" src="assets/${im}" alt="${p.title}, photograph ${i+1}">`).join('')}</div>`:'');
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+function render(){
+ const [raw,key]=location.hash.slice(1).split('/');
+ const id=valid.has(raw)?raw:'home';
+ const project=Object.hasOwn(projects,key)&&projects[key].group===id?key:'';
+ if(id!==current){
+  const old=board;
+  board=document.createElement('section'); board.className='board '+(id==='menu'?'dashboard':id);board.tabIndex=-1;board.setAttribute('aria-label',groups[id]||id);board.innerHTML=content(id);
+  stage.append(board);
+  if(old){
+   old.inert=true;old.setAttribute('aria-hidden','true');
+   const duration=reduced.matches?0:400;
+   board.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration,easing:'ease-out'});
+   old.animate([{opacity:1},{opacity:0}],{duration}).finished.then(()=>old.remove());
+  }
+  current=id;board.focus({preventScroll:true});
+  document.title=(groups[id]||({home:'Portofolio',menu:'Dashboard',cv:'CV'})[id]||id)+' — Maulana Putra Wibawa';
+ }
+ if(project){if(project!==activeProject||!modal.open)showDetail(project);}
+ else closeDetail();
+ activeProject=project;
+}
+function dismiss(){
+ if(history.state?.overlay)history.back();
+ else {history.replaceState(null,'','#'+current);render();}
+}
+stage.addEventListener('click',event=>{
+ if(current==='home'){event.preventDefault();location.hash='menu';return;}
+ const card=event.target.closest('a[href*="/"]');
+ if(card?.hash.startsWith('#'+current+'/')&&!event.ctrlKey&&!event.metaKey){
+  event.preventDefault();history.pushState({overlay:true},'',card.hash);render();
+ }
+});
+document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preventDefault();location.hash='menu';}});
+modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
+document.querySelector('#dismiss').addEventListener('click',dismiss);
+window.addEventListener('hashchange',render);
+window.addEventListener('popstate',render);
+render();
