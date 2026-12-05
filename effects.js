@@ -1,0 +1,98 @@
+// The same canvas host drives both React Bits shaders and releases its context on navigation.
+function mountEffect(board, view) {
+  const canvas = board.querySelector('.effect');
+  if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false });
+  if (!gl) return;
+  const title = view === 'home';
+  const program = gl.createProgram();
+  const vertex = `#version 300 es
+    out vec2 vUv;
+    void main() {
+      vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
+      vUv = p;
+      gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+    }`;
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, title ? warpFragment : bendsFragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  const release = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { release(); return; }
+  gl.useProgram(program);
+  const uniforms = {};
+  for (let i = 0; i < gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS); i++) {
+    const name = gl.getActiveUniform(program, i).name;
+    uniforms[name.split('[')[0]] = gl.getUniformLocation(program, name);
+  }
+  const settings = title
+    ? {uSpeed: .6, uWarpStrength: .32, uWarpScale: 1, uPointerInfluence: .55, uPointerStrength: .9, uRefraction: .009, uChromatic: .45, uMotion: 1}
+    : {uSpeed: .13, uScale: 1.5, uFrequency: .85, uWarpStrength: .84, uMouseInfluence: .24, uParallax: .22, uBandWidth: 5, uIntensity: .83, uNoise: .025};
+  for (const [name, value] of Object.entries(settings)) gl.uniform1f(uniforms[name], value);
+  if (!title) {
+    gl.uniform1i(uniforms.uColorCount, 3);
+    gl.uniform1i(uniforms.uIterations, 2);
+    gl.uniform3fv(uniforms.uColors, [.15,.24,.34, .26,.31,.38, .13,.23,.35]);
+    gl.uniform2f(uniforms.uRot, .82, .57);
+  }
+  const texture = title ? gl.createTexture() : null;
+  function resize() {
+    const ratio = title ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 1, 1050 / Math.max(1,canvas.clientWidth));
+    canvas.width = Math.max(1,Math.round(canvas.clientWidth * ratio));
+    canvas.height = Math.max(1,Math.round(canvas.clientHeight * ratio));
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.uniform2f(title ? uniforms.uResolution : uniforms.uCanvas,canvas.width,canvas.height);
+    if (!title) return;
+    const ink = document.createElement('canvas');
+    ink.width = canvas.width; ink.height = canvas.height;
+    const ctx = ink.getContext('2d');
+    const label = canvas.previousElementSibling;
+    const style = getComputedStyle(label);
+    ctx.scale(ratio,ratio);
+    ctx.font = style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+    ctx.letterSpacing = style.letterSpacing;
+    ctx.fillStyle = '#fafafa';
+    const metrics = ctx.measureText(label.textContent);
+    const baseline = (canvas.clientHeight + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent)/2;
+    ctx.fillText(label.textContent,(canvas.clientWidth-metrics.width)/2,baseline);
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,ink);
+  }
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas); resize();
+  let x=.5,y=.5,tx=.5,ty=.5,hover=0,frame=0;
+  board.addEventListener('pointermove', e=>{
+    const rect=canvas.getBoundingClientRect();
+    tx=(e.clientX-rect.left)/rect.width; ty=1-(e.clientY-rect.top)/rect.height;
+    hover=Number(tx>=0 && tx<=1 && ty>=0 && ty<=1);
+  });
+  board.addEventListener('pointerleave',()=>{hover=0;tx=ty=.5;});
+  const start=performance.now();
+  function draw(now) {
+    if(!board.isConnected){observer.disconnect();release();return;}
+    const t=(now-start)/1000;
+    x+=(tx-x)*.12;y+=(ty-y)*.12;
+    gl.uniform1f(uniforms.uTime,t);
+    gl.uniform2f(uniforms.uPointer,title?x:2*x-1,title?y:2*y-1);
+    if(title){
+      const entrance=Math.min(1,Math.max(0,(t-.45)/1.35));
+      gl.uniform1f(uniforms.uIntro,(1-entrance)**2);
+      gl.uniform1f(uniforms.uReveal,Math.min(1,entrance*3));
+      gl.uniform1f(uniforms.uPointerActive,hover);
+    }
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    board.classList.add('effect-ready');
+    frame=requestAnimationFrame(draw);
+  }
+  canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(frame);observer.disconnect();board.classList.remove('effect-ready');});
+  frame=requestAnimationFrame(draw);
+}

@@ -27,7 +27,7 @@ let activeProject = '';
 let closeTimer;
 let lastCard;
 const link = (id,label,cls='') => `<a href="#${id}" class="${cls}">${label}</a>`;
-const portrait = '<img class="portrait" src="assets/portrait.webp" alt="Black-and-white portrait of Maulana Putra Wibawa">';
+const portrait = '<span class="portrait-frame"><img class="portrait" src="assets/portrait.webp" alt="Black-and-white portrait of Maulana Putra Wibawa"></span>';
 const socialLinks = [
  ['instagram','Instagram','https://www.instagram.com/maulanaputra4444/','maulanaputra4444'],
  ['whatsapp','WhatsApp','https://wa.me/6281389303662','+62 813 8930 3662'],
@@ -46,8 +46,8 @@ function tile(href,title,image,mark='') {
 function records(group) { return Object.entries(projects).filter(([,p])=>p.group===group); }
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
 function content(id) {
- if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong>portofolio</strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
- if(id==='menu') return link('home','back to home','return')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}.webp" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,x)).join('')}</nav>`;
+ if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong class="warp-title"><b>Portofolio</b><canvas class="effect" aria-hidden="true"></canvas></strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
+ if(id==='menu') return '<canvas class="effect bends" aria-hidden="true"></canvas>'+link('home','back to home','return')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,x)).join('')}</nav>`;
  if(id==='about') return controls(id)+portrait+`<article><h1>about</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
  if(id==='projects') return controls(id)+`<div class="inner"><h1>projects</h1><div class="tiles">${Object.entries(groups).map(([key,label],i)=>tile(key,label,[photos.robotics[7],photos.campus[1],photos.personal.at(-1)][i])).join('')}</div></div>`;
  if(id==='milestones') return controls(id)+`<div class="inner"><h1>milestones</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
@@ -66,8 +66,26 @@ function showDetail(key){
  lastCard=board.querySelector(`a[href="#${current}/${key}"]`);
  story.innerHTML=`<h2 id="detail-title">${p.title}</h2><p>${p.copy}</p>`+
  (p.track?`<audio controls preload="none" aria-label="${p.title}" src="assets/${p.track}"></audio>`:'')+
- (p.document?`<object class="document" data="assets/${p.document}" type="application/pdf"><a href="assets/${p.document}" download>Download certificate</a></object>`:'')+
- (p.images?`<div class="gallery">${p.images.map((im,i)=>`<img loading="lazy" src="assets/${im}" alt="${p.title}, photograph ${i+1}">`).join('')}</div>`:'');
+ (p.document?`<a class="certificate" href="assets/${p.document}" target="_blank" rel="noopener">View certificate ↗</a>`:'')+
+ (p.images?.length||p.cover?'<figure class="viewer"><img alt=""><figcaption></figcaption></figure>':'');
+ const images=p.images || (p.cover ? [p.cover] : []);
+ const viewer=story.querySelector('.viewer');
+ if(viewer){
+  const image=viewer.querySelector('img'), caption=viewer.querySelector('figcaption');
+  let index=0;
+  if(images.length>1){
+   caption.innerHTML='<button aria-label="Previous photo">‹</button><span aria-live="polite"></span><button aria-label="Next photo">›</button>';
+   caption.firstElementChild.onclick=()=>display(index-1);
+   caption.lastElementChild.onclick=()=>display(index+1);
+  }
+  function display(next){
+   index=(next+images.length)%images.length;
+   image.src='assets/'+images[index];
+   image.alt=p.title+', image '+(index+1);
+   if(images.length>1)caption.children[1].textContent=(index+1)+' / '+images.length;
+  }
+  display(0);
+ }
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
 }
@@ -79,6 +97,7 @@ function render(){
   const old=board;
   board=document.createElement('section'); board.className='board '+(id==='menu'?'dashboard':id);board.tabIndex=-1;board.setAttribute('aria-label',groups[id]||id);board.innerHTML=content(id);
   stage.append(board);
+  mountEffect(board,id);
   if(old){
    old.inert=true;old.setAttribute('aria-hidden','true');
    const duration=reduced.matches?0:400;
