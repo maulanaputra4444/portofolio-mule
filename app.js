@@ -35,7 +35,7 @@ const socialLinks = [
 ];
 const boardNames={about:'about me',milestones:'experience',cv:'cv'};
 let orbitEngine;
-let stopThreads;
+let stopBoardBackground;
 function controls(id) {
  const nested=Object.hasOwn(collections,id)||Object.hasOwn(groups,id);
  const siblings=Object.hasOwn(collections,id)?Object.keys(collections):Object.hasOwn(groups,id)?Object.keys(groups):mainLinks;
@@ -50,6 +50,21 @@ function tile(href,title,image,mark='') {
 function records(group) { return Object.entries(projects).filter(([,p])=>p.group===group); }
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
 const bendsCanvas = '<canvas class="effect bends" aria-hidden="true"></canvas>';
+const experiences = [
+ {title:'APEC Workshop in South Korea (2023)', description:'Joined the APEC Summer Camp in South Korea to solve problems through robotics.', certificate:'scientific-achievement.pdf', image:''},
+ {title:'International Robotic Competition PRG (2023)', description:'Won three gold medals at the Putrajaya Robotic Games in Malaysia.', certificate:'putrajaya.pdf', image:''},
+ {title:'VONTASTIC Founding Member', description:'Founding member of VONTASTIC, the robotics club at SMAN 2 Cibinong, established in 2023.', image:''},
+ {title:'IPB Music Of Vocation Member (2024–2025)', description:'Staff member of the Music Division.', image:''}
+];
+function experienceContent() {
+ const cards=experiences.map(({title,description,certificate,image},index)=>
+  `<li class="experience-card" style="--order:${index}">
+   <div class="experience-image" aria-hidden="true">${image?`<img src="${image}" alt="">`:''}</div>
+   <div class="experience-copy"><h2>${title}</h2><p>${description}</p>
+   ${certificate?`<a class="experience-certificate" href="assets/${certificate}" target="_blank" rel="noopener" aria-label="Open certificate for ${title}">Open certificate <span aria-hidden="true">↗</span></a>`:''}</div>
+  </li>`).join('');
+ return `<canvas class="dark-veil-canvas" aria-hidden="true"></canvas>${controls('milestones')}<div class="experience-layout"><h1>experience</h1><ul class="experience-grid">${cards}</ul></div>`;
+}
 function aboutContent() {
  const skills = ['Creative Media', 'Sysadmin', 'CAD Modelling', 'Robotics', 'Music & Audio Producer'];
  const tools = [
@@ -74,7 +89,7 @@ function content(id) {
  if(id==='about') return bendsCanvas+controls(id)+portrait+aboutContent();
  if(id==='projects') return controls(id)+categoriesView();
  if(Object.hasOwn(collections,id)) return '<canvas class="threads-canvas" aria-hidden="true"></canvas>'+controls(id)+orbitView(id);
- if(id==='milestones') return controls(id)+`<div class="inner"><h1>experience</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
+ if(id==='milestones') return experienceContent();
  if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
 }
@@ -119,16 +134,22 @@ function render(){
  const project=Object.hasOwn(projects,key)&&(projects[key].group===id||collections[id]?.items.includes(key))?key:'';
  if(id!==current){
   const old=board;
-  const releaseOldThreads=stopThreads;
-  stopThreads=null;
+  const releaseOldBackground=stopBoardBackground;
+  stopBoardBackground=null;
   orbitEngine?.destroy(); orbitEngine=null;
   board=document.createElement('section'); board.className='board '+(id==='menu'?'dashboard':id);board.tabIndex=-1;board.setAttribute('aria-label',groups[id]||id);board.innerHTML=content(id);
   stage.append(board);
   mountEffect(board,id);
+  if(id==='milestones'){
+   stopBoardBackground=mountDarkVeil(board,{
+    color:'#6c7e9a',speed:0.35,scale:1.1,glow:0.5,grain:0.07,
+    mouseInteraction:false,mouseStrength:0.55
+   });
+  }
   if(Object.hasOwn(collections,id)){
    orbitEngine=mountOrbit(board,id);
    // Project B uses the Silk preset on all three collections.
-   stopThreads=mountThreads(board, {
+   stopBoardBackground=mountThreads(board, {
      color: [1, 1, 1], accentColor: [1, 1, 1],
      lineCount: 40, thickness: 1.3, softness: 1.2,
      amplitude: 1.4, distance: 0.15, waves: 1.65,
@@ -142,7 +163,7 @@ function render(){
    old.inert=true;old.setAttribute('aria-hidden','true');
    const duration=reduced.matches?0:400;
    board.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration,easing:'ease-out'});
-   old.animate([{opacity:1},{opacity:0}],{duration}).finished.then(()=>{releaseOldThreads?.();old.remove();});
+   old.animate([{opacity:1},{opacity:0}],{duration}).finished.then(()=>{releaseOldBackground?.();old.remove();});
   }
   current=id;board.focus({preventScroll:true});
   document.title=(groups[id]||({home:'Portofolio',menu:'Dashboard',cv:'CV'})[id]||id)+' — Maulana Putra Wibawa';
