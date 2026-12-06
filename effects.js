@@ -29,15 +29,27 @@ function mountEffect(board, view) {
     const name = gl.getActiveUniform(program, i).name;
     uniforms[name.split('[')[0]] = gl.getUniformLocation(program, name);
   }
+  const about = view === 'about';
   const settings = title
     ? {uSpeed: .6, uWarpStrength: .32, uWarpScale: 1, uPointerInfluence: .55, uPointerStrength: .9, uRefraction: .009, uChromatic: .45, uMotion: 1}
+    : about
+    ? {uSpeed: .2, uScale: 1, uFrequency: 1.2, uWarpStrength: 1, uMouseInfluence: 1, uParallax: .5, uBandWidth: 5.5, uIntensity: 1.1, uNoise: .15}
     : {uSpeed: .13, uScale: 1.5, uFrequency: .85, uWarpStrength: .84, uMouseInfluence: .24, uParallax: .22, uBandWidth: 5, uIntensity: .83, uNoise: .025};
   for (const [name, value] of Object.entries(settings)) gl.uniform1f(uniforms[name], value);
   if (!title) {
     gl.uniform1i(uniforms.uColorCount, 3);
-    gl.uniform1i(uniforms.uIterations, 2);
-    gl.uniform3fv(uniforms.uColors, [.15,.24,.34, .26,.31,.38, .13,.23,.35]);
-    gl.uniform2f(uniforms.uRot, .82, .57);
+    gl.uniform1i(uniforms.uIterations, about ? 4 : 2);
+    gl.uniform1i(uniforms.uTransparent, about ? 1 : 0);
+    if (about) {
+      const angle = 255 * Math.PI / 180;
+      const palette = ['2457aa', '516289', '000000'];
+      const rgb = palette.flatMap(hex => hex.match(/../g).map(channel => parseInt(channel, 16) / 255));
+      gl.uniform3fv(uniforms.uColors, rgb);
+      gl.uniform2f(uniforms.uRot, Math.cos(angle), Math.sin(angle));
+    } else {
+      gl.uniform3fv(uniforms.uColors, [.15,.24,.34, .26,.31,.38, .13,.23,.35]);
+      gl.uniform2f(uniforms.uRot, .82, .57);
+    }
   }
   const texture = title ? gl.createTexture() : null;
   function resize() {

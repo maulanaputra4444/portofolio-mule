@@ -49,10 +49,11 @@ function tile(href,title,image,mark='') {
 }
 function records(group) { return Object.entries(projects).filter(([,p])=>p.group===group); }
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
+const bendsCanvas = '<canvas class="effect bends" aria-hidden="true"></canvas>';
 function content(id) {
  if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong class="warp-title"><b>Portofolio</b><canvas class="effect" aria-hidden="true"></canvas></strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
- if(id==='menu') return '<canvas class="effect bends" aria-hidden="true"></canvas>'+('<nav class="controls icon-nav" aria-label="Home navigation">'+navButton('home','home','Back to home')+'</nav>')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,boardNames[x]||x)).join('')}</nav>`;
- if(id==='about') return controls(id)+portrait+`<article><h1>about me</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
+ if(id==='menu') return bendsCanvas+('<nav class="controls icon-nav" aria-label="Home navigation">'+navButton('home','home','Back to home')+'</nav>')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,boardNames[x]||x)).join('')}</nav>`;
+ if(id==='about') return bendsCanvas+controls(id)+portrait+`<article><h1>about me</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
  if(id==='projects') return controls(id)+categoriesView();
  if(Object.hasOwn(collections,id)) return '<canvas class="threads-canvas" aria-hidden="true"></canvas>'+controls(id)+orbitView(id);
  if(id==='milestones') return controls(id)+`<div class="inner"><h1>experience</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
