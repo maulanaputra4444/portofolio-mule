@@ -25,9 +25,19 @@ const navPaths = {
 function navButton(route, icon, label) {
   return `<a href="#${route}" class="nav-icon" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${navPaths[icon]}"/></svg></a>`;
 }
+// Penpot text offsets, baselines, font sizes and advances in the 385-unit card.
+const categoryType = {
+  main: [-18, 137.67, 114.099, 336.94],
+  work: [-15.31, 141.67, 120.629, 365.61],
+  other: [-21.21, 145.89, 119.142, 388.40]
+};
+function categoryTitle(id) {
+  const [x, baseline, size, advance] = categoryType[id];
+  return `<svg class="category-title" viewBox="0 0 385 134" aria-hidden="true"><text x="${x}" y="${baseline}" font-size="${size}" dominant-baseline="ideographic" textLength="${advance}" lengthAdjust="spacingAndGlyphs">${id}</text></svg>`;
+}
 function categoriesView() {
   return '<nav class="collection-picker" aria-label="Project collections">'+Object.entries(collections).map(([id,c])=>
-    `<a class="collection-card" href="#${id}"><img src="assets/${c.cover}" alt=""><span class="collection-teaser">${c.teaser}</span><strong>${id}</strong></a>`
+    `<a class="collection-card" href="#${id}" aria-label="${id}: ${c.teaser}"><img src="assets/${c.cover}" alt=""><span class="collection-teaser">${c.teaser}</span>${categoryTitle(id)}</a>`
   ).join('')+'</nav>';
 }
 function orbitView(id) {
@@ -37,7 +47,7 @@ function orbitView(id) {
     const face=image?`<img class="orbit-image" src="assets/${image}" alt="" draggable="false">`:`<span class="orbit-monogram">${p.title.slice(0,2).toUpperCase()}</span>`;
     return `<button type="button" class="orbit-item" data-orbit-item="${index}" data-key="${key}" data-clickable aria-label="${p.title}"><span class="orbit-item-inner">${face}</span></button>`;
   }).join('');
-  return `<div class="orbit-container" data-draggable data-intro><svg data-orbit-svg class="orbit-path-svg" aria-hidden="true"><path data-orbit-path data-orbit-stroke d="M 170 500 A 330 230 0 1 0 830 500 A 330 230 0 1 0 170 500" transform="rotate(-15 500 500)" fill="none" stroke="#66717d"/></svg><div class="orbit-center-content"><h1>${id}</h1></div>${tiles}</div><aside class="collection-caption"><strong></strong><p>${collection.description}</p></aside>`;
+  return `<div class="orbit-container" data-draggable data-intro><svg data-orbit-svg class="orbit-path-svg" aria-hidden="true"><path data-orbit-path data-orbit-stroke d="M 170 500 A 330 145 0 1 0 830 500 A 330 145 0 1 0 170 500" transform="rotate(-15 500 500)" fill="none" stroke="#66717d"/></svg><div class="orbit-center-content"><h1>${id}</h1></div>${tiles}</div><aside class="collection-caption"><strong></strong><p>${collection.description}</p></aside>`;
 }
 function mountOrbit(board,id) {
   const root=board.querySelector('.orbit-container');
@@ -53,8 +63,8 @@ function mountOrbit(board,id) {
   root.addEventListener('focusin',e=>preview(e.target.closest('[data-key]')?.dataset.key));
   root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))preview();});
   const engine=createEngine(root,{current:{
-    baseWidth:1000,rotation:-15,duration:52,itemSize:116,direction:'normal',fill:true,
-    pathWidth:1,pathDash:0,easing:'linear',paused:false,depth:.32,hoverScale:1.14,hoverSpeed:0,
+    baseWidth:1000,rotation:-15,duration:52,itemSize:136,direction:'normal',fill:true,
+    pathWidth:1,pathDash:0,easing:'linear',paused:false,depth:.95,hoverScale:1.14,hoverSpeed:0,
     draggable:true,clickToFront:false,alignToPath:false,intro:true,sources:c.items,
     onItemClick(index){history.pushState({overlay:true},'','#'+id+'/'+c.items[index]);render();}
   }},()=>{});

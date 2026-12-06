@@ -1,6 +1,6 @@
 // Orbit Images by Dominik Koch for React Bits. See REACT-BITS-LICENSE.md.
 const SAMPLES = 720;
-const FRONT_GROW = 0.3;
+const FRONT_GROW = 0.55;
 const BACK_SHRINK = 0.45;
 const BACK_DIM = 0.55;
 const INTRO_SPREAD = 1.3;
@@ -237,6 +237,10 @@ const createEngine = (root, config, setAspect) => {
       }
       const sx = (x - cx) * st.scale + st.width / 2 - half;
       const sy = (y - cy) * st.scale + st.height / 2 - half;
+      // Turn each card toward the center as it crosses the sides of the orbit.
+      const side = (x - cx) / Math.max(1, (bx1 - bx0) / 2);
+      const yaw = -side * depth * 32;
+      const pitch = -d * depth * 9;
       const rot = cfg.alignToPath ? heading(u) : 0;
       let z = depth > 0 ? (d <= 0 ? 10 + Math.round((d + 1) * 80) : 110 + Math.round(d * 80)) : 1;
       if (i === st.hoverIndex) z += 200;
@@ -244,7 +248,7 @@ const createEngine = (root, config, setAspect) => {
         it,
         't',
         'transform',
-        `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0px)${rot ? ` rotate(${rot.toFixed(2)}deg)` : ''} scale(${scale.toFixed(4)})`
+        `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0px)${rot ? ` rotate(${rot.toFixed(2)}deg)` : ''} perspective(${Math.max(160,st.size*4).toFixed(1)}px) rotateY(${yaw.toFixed(2)}deg) rotateX(${pitch.toFixed(2)}deg) scale(${scale.toFixed(4)})`
       );
       write(it, 'o', 'opacity', opacity > 0.999 ? '' : opacity.toFixed(3));
       write(it, 'z', 'zIndex', String(z));
