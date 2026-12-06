@@ -108,7 +108,16 @@ function render(){
   mountEffect(board,id);
   if(Object.hasOwn(collections,id)){
    orbitEngine=mountOrbit(board,id);
-   stopThreads=mountThreads(board);
+   // Project B uses the Silk preset on all three collections.
+   stopThreads=mountThreads(board, {
+     color: [1, 1, 1], accentColor: [1, 1, 1],
+     lineCount: 40, thickness: 1.3, softness: 1.2,
+     amplitude: 1.4, distance: 0.15, waves: 1.65,
+     speed: 0.25, split: 0, fray: 0.5,
+     angle: -20, taper: 1, brightness: 1.45,
+     parting: 0, fade: 0, opacity: 0.2,
+     seed: 0, enableMouseInteraction: false
+   });
   }
   if(old){
    old.inert=true;old.setAttribute('aria-hidden','true');
