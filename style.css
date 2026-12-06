@@ -106,7 +106,6 @@ dialog { max-height: 94dvh; overflow: hidden; }
 .home:not(.effect-ready) .warp-title b { animation-duration:3.25s; }
 @font-face { font-family: 'Collection Unbounded'; src: url('assets/unbounded-labels.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 .collection-picker { position:absolute; inset:0; margin:auto; width:min(88.6vw,137dvh); aspect-ratio:1187 / 624; height:fit-content; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35%; }
-.board.projects { background:#e9e9e9; }
 .collection-card[href="#main"] { --wash:#95b0c9; --shade:#465a6e; }
 .collection-card[href="#work"] { --wash:#d0ceae; --shade:#777660; }
 .collection-card[href="#other"] { --wash:#b2cfac; --shade:#687e63; }
