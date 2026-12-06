@@ -150,7 +150,7 @@ function render(){
    orbitEngine=mountOrbit(board,id);
    // Project B uses the Silk preset on all three collections.
    stopBoardBackground=mountThreads(board, {
-     color: [1, 1, 1], accentColor: [1, 1, 1],
+     color: getComputedStyle(board).getPropertyValue('--collection-'+id).trim(),
      lineCount: 40, thickness: 1.3, softness: 1.2,
      amplitude: 1.4, distance: 0.15, waves: 1.65,
      speed: 0.25, split: 0, fray: 0.5,
