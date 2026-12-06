@@ -22,8 +22,12 @@ html, body, #stage { width: 100%; height: 100%; overflow: hidden; }
 .dashboard .menu a { width: max-content; margin-left: auto; padding: .12em 0; min-height: 44px; font-size: clamp(2.1rem, min(4.9vw, 8.9vh), 5.25rem); }
 .dashboard .menu a[href="#projects"] {
   opacity: 1;
-  color: #d8edff;
-  background: linear-gradient(108deg, #8fb6da 2%, #e9f7ff 27%, #afaeec 47%, #f1f6ff 68%, #8fb6da 98%);
+  /* Lighter tints of the dashboard shader's three blue-grey stops. */
+  --steel: color-mix(in srgb, #263d57 52%, white);
+  --slate: color-mix(in srgb, #424f61 27%, white);
+  --blue: color-mix(in srgb, #213b59 46%, white);
+  color: #96a4b3;
+  background: linear-gradient(108deg, var(--steel) 2%, var(--slate) 32%, var(--blue) 58%, var(--slate) 78%, var(--steel) 98%);
   background-size: 230% 100%;
   background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   animation: project-sheen 6s ease-in-out infinite alternate;
