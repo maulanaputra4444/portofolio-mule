@@ -35,6 +35,7 @@ const socialLinks = [
 ];
 const boardNames={about:'about me',milestones:'experience',cv:'cv'};
 let orbitEngine;
+let stopThreads;
 function controls(id) {
  const nested=Object.hasOwn(collections,id)||Object.hasOwn(groups,id);
  const siblings=Object.hasOwn(collections,id)?Object.keys(collections):Object.hasOwn(groups,id)?Object.keys(groups):mainLinks;
@@ -53,7 +54,7 @@ function content(id) {
  if(id==='menu') return '<canvas class="effect bends" aria-hidden="true"></canvas>'+('<nav class="controls icon-nav" aria-label="Home navigation">'+navButton('home','home','Back to home')+'</nav>')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,boardNames[x]||x)).join('')}</nav>`;
  if(id==='about') return controls(id)+portrait+`<article><h1>about me</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
  if(id==='projects') return controls(id)+categoriesView();
- if(Object.hasOwn(collections,id)) return controls(id)+orbitView(id);
+ if(Object.hasOwn(collections,id)) return '<canvas class="threads-canvas" aria-hidden="true"></canvas>'+controls(id)+orbitView(id);
  if(id==='milestones') return controls(id)+`<div class="inner"><h1>experience</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
  if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
@@ -99,16 +100,21 @@ function render(){
  const project=Object.hasOwn(projects,key)&&(projects[key].group===id||collections[id]?.items.includes(key))?key:'';
  if(id!==current){
   const old=board;
+  const releaseOldThreads=stopThreads;
+  stopThreads=null;
   orbitEngine?.destroy(); orbitEngine=null;
   board=document.createElement('section'); board.className='board '+(id==='menu'?'dashboard':id);board.tabIndex=-1;board.setAttribute('aria-label',groups[id]||id);board.innerHTML=content(id);
   stage.append(board);
   mountEffect(board,id);
-  if(Object.hasOwn(collections,id))orbitEngine=mountOrbit(board,id);
+  if(Object.hasOwn(collections,id)){
+   orbitEngine=mountOrbit(board,id);
+   stopThreads=mountThreads(board);
+  }
   if(old){
    old.inert=true;old.setAttribute('aria-hidden','true');
    const duration=reduced.matches?0:400;
    board.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration,easing:'ease-out'});
-   old.animate([{opacity:1},{opacity:0}],{duration}).finished.then(()=>old.remove());
+   old.animate([{opacity:1},{opacity:0}],{duration}).finished.then(()=>{releaseOldThreads?.();old.remove();});
   }
   current=id;board.focus({preventScroll:true});
   document.title=(groups[id]||({home:'Portofolio',menu:'Dashboard',cv:'CV'})[id]||id)+' — Maulana Putra Wibawa';
