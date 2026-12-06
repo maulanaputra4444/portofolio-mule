@@ -16,7 +16,7 @@ const projects = {
 };
 const groups = { tech: 'Tech', photography: 'Photography and Editing', audio: 'Audio and Music' };
 const mainLinks = ['about','milestones','projects','cv'];
-const valid = new Set(['home','menu',...mainLinks,...Object.keys(groups)]);
+const valid = new Set(['home','menu',...mainLinks,...Object.keys(groups),...Object.keys(collections)]);
 const stage = document.querySelector('#stage');
 const modal = document.querySelector('#detail');
 const story = document.querySelector('#story');
@@ -33,11 +33,14 @@ const socialLinks = [
  ['whatsapp','WhatsApp','https://wa.me/6281389303662','+62 813 8930 3662'],
  ['mail','Email','mailto:maulanaputra4444@gmail.com','maulanaputra4444@gmail.com']
 ];
+const boardNames={about:'about me',milestones:'experience',cv:'cv'};
+let orbitEngine;
 function controls(id) {
- const inGroup = Object.hasOwn(groups,id);
- const siblings = inGroup ? Object.keys(groups) : mainLinks;
- const next = siblings[(siblings.indexOf(id)+1)%siblings.length];
- return `<nav class="controls" aria-label="Board navigation">${link('menu','menu')}<a class="arrow" href="#${inGroup?'projects':'menu'}" aria-label="Back to ${inGroup?'projects':'menu'}">‹</a><a class="arrow" href="#${next}" aria-label="Next board: ${groups[next]||next}">›</a></nav>`;
+ const nested=Object.hasOwn(collections,id)||Object.hasOwn(groups,id);
+ const siblings=Object.hasOwn(collections,id)?Object.keys(collections):Object.hasOwn(groups,id)?Object.keys(groups):mainLinks;
+ const next=siblings[(siblings.indexOf(id)+1)%siblings.length];
+ const back=nested?'projects':(siblings[siblings.indexOf(id)-1]||'menu');
+ return `<nav class="controls icon-nav" aria-label="Board navigation">${navButton('menu','home','Dashboard')}${navButton(back,'left','Back to '+(boardNames[back]||back))}${navButton(next,'right','Next: '+(boardNames[next]||next))}</nav>`;
 }
 function tile(href,title,image,mark='') {
  const visual = image ? `<img src="assets/${image}" alt="">` : `<span aria-hidden="true" class="typecover">${mark.replaceAll('<','&lt;')}</span>`;
@@ -47,10 +50,11 @@ function records(group) { return Object.entries(projects).filter(([,p])=>p.group
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
 function content(id) {
  if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong class="warp-title"><b>Portofolio</b><canvas class="effect" aria-hidden="true"></canvas></strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
- if(id==='menu') return '<canvas class="effect bends" aria-hidden="true"></canvas>'+link('home','back to home','return')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,x)).join('')}</nav>`;
- if(id==='about') return controls(id)+portrait+`<article><h1>about</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
- if(id==='projects') return controls(id)+`<div class="inner"><h1>projects</h1><div class="tiles">${Object.entries(groups).map(([key,label],i)=>tile(key,label,[photos.robotics[7],photos.campus[1],photos.personal.at(-1)][i])).join('')}</div></div>`;
- if(id==='milestones') return controls(id)+`<div class="inner"><h1>milestones</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
+ if(id==='menu') return '<canvas class="effect bends" aria-hidden="true"></canvas>'+('<nav class="controls icon-nav" aria-label="Home navigation">'+navButton('home','home','Back to home')+'</nav>')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,boardNames[x]||x)).join('')}</nav>`;
+ if(id==='about') return controls(id)+portrait+`<article><h1>about me</h1><p>I'm Maulana Putra Wibawa. My portfolio brings together robotics and IoT projects, photography, editing, and music with Quincent.</p>${link('projects','explore my projects →')}</article>`;
+ if(id==='projects') return controls(id)+categoriesView();
+ if(Object.hasOwn(collections,id)) return controls(id)+orbitView(id);
+ if(id==='milestones') return controls(id)+`<div class="inner"><h1>experience</h1><div class="tiles">${records(id).map(([key,p])=>projectTile(key,p)).join('')}</div></div>`;
  if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
 }
@@ -63,7 +67,7 @@ function closeDetail(){
 function showDetail(key){
  clearTimeout(closeTimer);modal.classList.remove('leaving');
  const p=projects[key];
- lastCard=board.querySelector(`a[href="#${current}/${key}"]`);
+ lastCard=board.querySelector(`[data-key="${key}"]`)||board.querySelector(`a[href="#${current}/${key}"]`);
  story.innerHTML=`<h2 id="detail-title">${p.title}</h2><p>${p.copy}</p>`+
  (p.track?`<audio controls preload="none" aria-label="${p.title}" src="assets/${p.track}"></audio>`:'')+
  (p.document?`<a class="certificate" href="assets/${p.document}" target="_blank" rel="noopener">View certificate ↗</a>`:'')+
@@ -92,12 +96,14 @@ function showDetail(key){
 function render(){
  const [raw,key]=location.hash.slice(1).split('/');
  const id=valid.has(raw)?raw:'home';
- const project=Object.hasOwn(projects,key)&&projects[key].group===id?key:'';
+ const project=Object.hasOwn(projects,key)&&(projects[key].group===id||collections[id]?.items.includes(key))?key:'';
  if(id!==current){
   const old=board;
+  orbitEngine?.destroy(); orbitEngine=null;
   board=document.createElement('section'); board.className='board '+(id==='menu'?'dashboard':id);board.tabIndex=-1;board.setAttribute('aria-label',groups[id]||id);board.innerHTML=content(id);
   stage.append(board);
   mountEffect(board,id);
+  if(Object.hasOwn(collections,id))orbitEngine=mountOrbit(board,id);
   if(old){
    old.inert=true;old.setAttribute('aria-hidden','true');
    const duration=reduced.matches?0:400;

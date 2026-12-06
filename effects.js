@@ -84,9 +84,9 @@ function mountEffect(board, view) {
     gl.uniform1f(uniforms.uTime,t);
     gl.uniform2f(uniforms.uPointer,title?x:2*x-1,title?y:2*y-1);
     if(title){
-      const entrance=Math.min(1,Math.max(0,(t-.45)/1.35));
+      const entrance=Math.min(1,Math.max(0,(t-.55)/3.25));
       gl.uniform1f(uniforms.uIntro,(1-entrance)**2);
-      gl.uniform1f(uniforms.uReveal,Math.min(1,entrance*3));
+      gl.uniform1f(uniforms.uReveal,Math.min(1,entrance*1.8));
       gl.uniform1f(uniforms.uPointerActive,hover);
     }
     gl.drawArrays(gl.TRIANGLES,0,3);

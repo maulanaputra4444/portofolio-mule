@@ -96,3 +96,43 @@ dialog { max-height: 94dvh; overflow: hidden; }
 .portrait-frame { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .home:not(.effect-ready) .warp-title b { display: inline-block; animation: title-settle 1.25s .4s both; transform-origin: left center; }
 @keyframes title-settle { from { opacity: 0; transform: skewX(-13deg) scaleX(1.09); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.controls.icon-nav { display:flex; align-items:center; gap:2px; padding:3px; border:1px solid #ffffff25; border-radius:100px; background:#121416d9; backdrop-filter:blur(12px); }
+.icon-nav .nav-icon, .icon-nav .nav-icon:first-child { width:42px; height:42px; min-width:42px; min-height:42px; border-radius:50%; color:#d5d9de; transition:background .22s,color .22s; }
+.nav-icon svg { width:18px; height:18px; transition:transform .25s var(--ease); }
+.nav-icon:is(:hover,:focus-visible) { background:#ffffff18; color:white; }
+.nav-icon:first-child:is(:hover,:focus-visible) svg { transform:translateY(-2px); }
+.nav-icon:nth-child(2):is(:hover,:focus-visible) svg { transform:translateX(-2px); }
+.nav-icon:nth-child(3):is(:hover,:focus-visible) svg { transform:translateX(2px); }
+.home:not(.effect-ready) .warp-title b { animation-duration:3.25s; }
+.collection-picker { position:absolute; inset:17% 19% 23%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.55rem,1vw,1.2rem); }
+.collection-card { position:relative; min-width:0; isolation:isolate; display:flex; align-items:flex-end; padding:clamp(.6rem,1.2vw,1.4rem); background:#202326; overflow:hidden; }
+.collection-card img { position:absolute; z-index:-2; inset:0; height:100%; width:100%; object-fit:cover; filter:grayscale(.8) brightness(.7); transition:transform .65s var(--ease),filter .55s; }
+.collection-card::after { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(0deg,#090a0bf0,transparent 65%); }
+.collection-card strong { font-size:clamp(2rem,4.1vw,5rem); letter-spacing:-.06em; line-height:1; }
+.collection-teaser { position:absolute; bottom:clamp(3.7rem,7vw,8rem); left:6%; right:6%; font-size:clamp(.8rem,1vw,1.1rem); line-height:1.45; opacity:0; transform:translateY(9px); transition:opacity .3s, transform .4s var(--ease); }
+.collection-card:is(:hover,:focus-visible) img { transform:scale(1.045); filter:grayscale(0) brightness(.9); }
+.collection-card:is(:hover,:focus-visible) .collection-teaser { opacity:1; transform:none; }
+.orbit-container { position:absolute; inset:13% 17% 18%; --orbit-radius:8%; --orbit-hover-scale:1.14; }
+.orbit-item-inner { display:grid; place-items:center; background:#242932; border:1px solid #ffffff35; }
+.orbit-monogram { font:600 clamp(.8rem,2.2vw,2rem)/1 Montserrat,Arial,sans-serif; letter-spacing:-.06em; }
+.orbit-center-content h1 { font-size:clamp(3rem,7vw,8rem); pointer-events:none; }
+.collection-caption { position:absolute; left:6%; bottom:6%; width:min(29%,31rem); color:#c5c9cf; line-height:1.5; font-size:clamp(.8rem,1vw,1rem); pointer-events:none; }
+.collection-caption strong { display:block; color:white; font-size:1.2em; }
+.orbit-item-inner { transition:transform .4s var(--ease),filter .35s; }
+.orbit-item:is(:hover,:focus-visible) .orbit-item-inner { transform:scale(1.2); }
+@media(hover:none) { .collection-teaser { opacity:1; transform:none; } }
+@media(max-width:650px) and (orientation:portrait) {
+ .collection-picker { inset:13% 8% 7%; grid-template-columns:1fr; grid-template-rows:repeat(3,minmax(0,1fr)); }
+ .collection-card { padding:1rem; }
+ .collection-card strong { font-size:2.4rem; }
+ .collection-teaser { bottom:3.65rem; left:1rem; }
+ .orbit-container { inset:18% 3% 25%; }
+ .collection-caption { left:8%; bottom:9%; width:84%; }
+ .about article { margin-top:20dvh; }
+}
+@media(max-height:510px) and (orientation:landscape) {
+ .collection-picker { inset:18% 18% 7%; }
+ .orbit-container { inset:10% 20% 9%; }
+ .collection-caption { left:3%; bottom:3%; width:25%; font-size:.7rem; }
+}
+@media(prefers-reduced-motion:reduce) { .home:not(.effect-ready) .warp-title b { animation:none; } }
