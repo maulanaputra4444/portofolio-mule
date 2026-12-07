@@ -207,6 +207,19 @@ function dismiss(){
  if(history.state?.overlay)history.back();
  else {history.replaceState(null,'','#'+current);render();}
 }
+// Reuse one short audio clip. Restart it on rapid presses so clicks stay in sync with navigation.
+const buttonSound = new Audio('assets/notch.wav');
+buttonSound.preload = 'auto';
+function playButtonSound() {
+ buttonSound.currentTime = 0;
+ buttonSound.play().catch(() => {}); // Navigation still works if the browser blocks audio.
+}
+// Native links and buttons emit one click for mouse, touch or keyboard activation.
+// Orbit buttons play from their activation callback so dragging an item does not make a sound.
+document.addEventListener('click', event => {
+ const control = event.target.closest('a[href], button:enabled');
+ if (control && !control.hasAttribute('data-orbit-item')) playButtonSound();
+});
 // Delegate clicks to the persistent stage so newly rendered cards do not need separate click listeners.
 stage.addEventListener('click',event=>{
  if(current==='home'){event.preventDefault();location.hash='menu';return;}
@@ -215,7 +228,7 @@ stage.addEventListener('click',event=>{
   event.preventDefault();history.pushState({overlay:true},'',card.hash);render();
  }
 });
-document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preventDefault();location.hash='menu';}});
+document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preventDefault();playButtonSound();location.hash='menu';}});
 modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
 modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
 document.querySelector('#dismiss').addEventListener('click',dismiss);

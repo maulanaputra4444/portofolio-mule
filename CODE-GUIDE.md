@@ -24,6 +24,10 @@ Open `index.html` in a browser to run the site. In an editor, start with `app.js
 | CV text or download | `app.js` → the CV branch in `content()`. The downloadable file is `assets/maulana-cv.pdf`. Update both when revising the CV. |
 | Colors, layout, cursor or phone spacing | `style.css`. Search by board class. The `--collection-main`, `--collection-work` and `--collection-other` properties feed the cards, highlighted Projects link and Threads backgrounds. |
 
+## Button sound
+
+The shared `playButtonSound()` function in `app.js` plays `assets/notch.wav` after a visitor activates a control. The document click listener covers native links and buttons, including newly rendered navigation and gallery controls. Home’s any-key shortcut and the orbit’s activation callback call the same function directly. The orbit callback runs after the engine distinguishes a selection from a drag.
+
 ## How the animation files fit together
 
 | File | What to look for |

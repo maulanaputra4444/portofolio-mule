@@ -73,7 +73,7 @@ function mountOrbit(board,id) {
     baseWidth:1000,rotation:-15,duration:52,itemSize:136,direction:'normal',fill:true,
     pathWidth:1,pathDash:0,easing:'linear',paused:false,depth:.95,hoverScale:1.14,hoverSpeed:0,
     draggable:true,clickToFront:false,alignToPath:false,intro:true,sources:c.items,
-    onItemClick(index){history.pushState({overlay:true},'','#'+id+'/'+c.items[index]);render();}
+    onItemClick(index){playButtonSound();history.pushState({overlay:true},'','#'+id+'/'+c.items[index]);render();}
   }},()=>{});
   engine.refresh();
   return engine;
