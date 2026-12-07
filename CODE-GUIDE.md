@@ -7,7 +7,7 @@ Open `index.html` in a browser to run the site. In an editor, start with `app.js
 1. The dashboard’s **Projects** link points to `#projects`. The hash is the part of the address after the `#`. Changing it can select a screen inside the existing document.
 2. In `app.js`, `render()` reads that hash and asks `content('projects')` for the board markup. In `collections.js`, `categoriesView()` builds the Main, Work and Other links.
 3. Clicking **Main** changes the hash to `#main`. The router inserts the board, calls `mountOrbit()` to position its project buttons, and starts Threads behind them.
-4. Choosing Anggatron adds `#main/anggatron` to browser history. `render()` sees that Main is already mounted and calls `showDetail('anggatron')` to open the overlay.
+4. Choosing LoRa Meshtastic adds `#main/meshtastic` to browser history. `render()` sees that Main is already mounted and calls `showDetail('meshtastic')` to open the overlay.
 5. Closing the overlay returns to Main and restores keyboard focus to the project button. Leaving Main destroys the orbit engine. Its Threads background is released after the board fades out.
 
 ## Where to make changes

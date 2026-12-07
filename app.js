@@ -3,15 +3,24 @@ const projects = {
   korea: { title: 'Korea', group: 'milestones', images: photos.korea, document: 'scientific-achievement.pdf', copy: 'Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp · June 2023.' },
   robotics: { title: 'Robotics workshop', group: 'milestones', images: photos.robotics, copy: 'Building, wiring and testing small robots together.' },
   putrajaya: { title: 'Putrajaya Robotik Games', group: 'milestones', document: 'putrajaya.pdf', cover: 'putrajaya-cover.webp', copy: 'Speed Sumo · Malaysia' },
+  // Collection-only projects can start with a title. The orbit supplies a lettered cover until media is added.
+  robotobo: { title: 'Robotobo' },
+  'smavo-in-action': { title: 'Smavo In Action 8.0' },
+  'freelance-edits': { title: 'Freelance Edits' },
+  volunteer: { title: 'Volunteer' },
+  'game-composer': { title: 'Game Composer (Again, Pan)' },
+  bands: { title: 'Bands (Quincent, The Jorts)', images: photos.quincent, recordings: ['agony', 'seandainya'] },
+  uiartx: { title: 'UIARTX (Main Cast)' },
+  prorientation: { title: 'Prorientation (Stage Manager)' },
   anggatron: { title: 'Anggatron', group: 'tech', mark: 'Anggatron', copy: 'Robotics and IoT project.' },
   meshtastic: { title: 'LoRa Meshtastic', group: 'tech', mark: 'LoRa', copy: 'LoRa Meshtastic · Robotics and IoT.' },
   pipetin: { title: 'Pipetin', group: 'tech', mark: 'Pipetin', copy: 'Robotics and IoT project.' },
-  muleserver: { title: 'muleserver', group: 'tech', mark: '>_', copy: 'Server project.' },
-  websites: { title: 'Websites', group: 'tech', mark: '</>', copy: 'This portfolio brings a Penpot design into the browser as a single interactive document.' },
+  muleserver: { title: 'Home Server', group: 'tech', mark: '>_', copy: 'Server project.' },
+  websites: { title: 'Web Design', group: 'tech', mark: '</>', copy: 'This portfolio brings a Penpot design into the browser as a single interactive document.' },
   campus: { title: 'Jelajah Kampus', group: 'photography', images: photos.campus, copy: 'Scenes from Jelajah Kampus.' },
   santunan: { title: 'Santunan', group: 'photography', images: photos.santunan, copy: 'A selection from the Santunan event.' },
   street: { title: 'Street photography', group: 'photography', images: photos.street, copy: 'A street gathering documented across three frames.' },
-  personal: { title: 'Personal project', group: 'audio', images: photos.personal, copy: 'Personal music work and guitar imagery.' },
+  personal: { title: 'Solo Project (Music and Audio)', group: 'audio', images: photos.personal, copy: 'Personal music work and guitar imagery.' },
   agony: { title: 'Agony', group: 'audio', cover: photos.quincent.at(-1), images: [photos.quincent.at(-1)], track: 'agony.mp3', copy: 'A single by Quincent.' },
   seandainya: { title: 'Seandainya', group: 'audio', images: photos.quincent.slice(0,-1), track: 'seandainya.mp3', copy: 'A cover by Quincent.' }
 };
@@ -115,10 +124,16 @@ function showDetail(key){
  clearTimeout(closeTimer);modal.classList.remove('leaving');
  const p=projects[key];
  lastCard=board.querySelector(`[data-key="${key}"]`)||board.querySelector(`a[href="#${current}/${key}"]`);
- story.innerHTML=`<h2 id="detail-title">${p.title}</h2><p>${p.copy}</p>`+
+ story.innerHTML=`<h2 id="detail-title">${p.title}</h2>`+
+ (p.copy?`<p>${p.copy}</p>`:'')+
+ (p.recordings?`<label>Recording <select class="track-picker">${p.recordings.map(id=>`<option value="${id}">Quincent — ${projects[id].title}</option>`).join('')}</select></label>
+ <audio controls preload="none" aria-label="Selected recording" src="assets/${projects[p.recordings[0]].track}"></audio>`:'')+
  (p.track?`<audio controls preload="none" aria-label="${p.title}" src="assets/${p.track}"></audio>`:'')+
  (p.document?`<a class="certificate" href="assets/${p.document}" target="_blank" rel="noopener">View certificate ↗</a>`:'')+
  (p.images?.length||p.cover?'<figure class="viewer"><img alt=""><figcaption></figcaption></figure>':'');
+ // The Bands entry reuses the existing recording records and a single player for both tracks.
+ const picker=story.querySelector('.track-picker');
+ if(picker)picker.onchange=()=>{story.querySelector('audio').src='assets/'+projects[picker.value].track;};
  const images=p.images || (p.cover ? [p.cover] : []);
  const viewer=story.querySelector('.viewer');
  if(viewer){

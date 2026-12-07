@@ -4,19 +4,19 @@ const collections = {
     cover: photos.robotics[7],
     teaser: 'The projects I focus on most.',
     description: 'I build these projects to learn new skills, develop ideas, and explore technology and media with my own resources.',
-    items: ['anggatron', 'meshtastic', 'pipetin', 'muleserver', 'websites']
+    items: ['meshtastic', 'websites', 'muleserver']
   },
   work: {
     cover: photos.campus[1],
     teaser: 'Projects for clients, organizations, and submissions.',
-    description: 'A selection of event documentation and collaborative music projects.',
-    items: ['campus', 'santunan', 'agony', 'seandainya']
+    description: 'Robotics, campus events, freelance editing, and volunteer work.',
+    items: ['robotobo', 'pipetin', 'campus', 'smavo-in-action', 'freelance-edits', 'volunteer']
   },
   other: {
     cover: photos.personal.at(-1),
     teaser: 'Side projects, hobbies, and experiments.',
-    description: 'Street photographs and personal music work from outside my main projects.',
-    items: ['street', 'personal']
+    description: 'Game music, bands, solo recordings, and stage productions.',
+    items: ['game-composer', 'bands', 'personal', 'uiartx', 'prorientation']
   }
 };
 const navPaths = {
@@ -62,7 +62,7 @@ function mountOrbit(board,id) {
   function preview(key) {
     const p=projects[key];
     caption.querySelector('strong').textContent=p?.title||'';
-    caption.querySelector('p').textContent=p?.copy||c.description;
+    caption.querySelector('p').textContent=p ? (p.copy || '') : c.description;
     root.classList.toggle('previewing',Boolean(p));
   }
   root.addEventListener('pointerover',e=>preview(e.target.closest('[data-key]')?.dataset.key));
