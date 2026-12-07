@@ -32,7 +32,7 @@ function mountEffect(board, view) {
   const about = view === 'about';
   // Shader uniforms are inputs shared by all pixels in a frame. Choose the title, About Me or dashboard settings here.
   const settings = title
-    ? {uSpeed: .6, uWarpStrength: .32, uWarpScale: 1, uPointerInfluence: .55, uPointerStrength: .9, uRefraction: .009, uChromatic: .45, uMotion: 1}
+    ? {uSpeed: .6, uLens: 1, uWarpStrength: .17, uWarpScale: 1, uPointerInfluence: .55, uPointerStrength: .9, uRefraction: .009, uChromatic: .45, uMotion: 1}
     : about
     ? {uSpeed: .2, uScale: 1, uFrequency: 1.2, uWarpStrength: 1, uMouseInfluence: 1, uParallax: .5, uBandWidth: 5.5, uIntensity: 1.1, uNoise: .15}
     : {uSpeed: .13, uScale: 1.5, uFrequency: .85, uWarpStrength: .84, uMouseInfluence: .24, uParallax: .22, uBandWidth: 5, uIntensity: .83, uNoise: .025};
@@ -92,19 +92,34 @@ function mountEffect(board, view) {
     hover=Number(tx>=0 && tx<=1 && ty>=0 && ty<=1);
   });
   board.addEventListener('pointerleave',()=>{hover=0;tx=ty=.5;});
+  // Pinch (uLens = 1) follows an idle path through the lettering until the pointer enters it.
+  const idleDrift = .7;
+  let lensActivity = idleDrift;
   const start=performance.now();
+  let previous=start;
   // Smooth the pointer position and update elapsed time. Only the Home title uses the timed warp reveal.
   function draw(now) {
     if(!board.isConnected){observer.disconnect();release();return;}
     const t=(now-start)/1000;
-    x+=(tx-x)*.12;y+=(ty-y)*.12;
+    if (title) {
+      const delta = Math.max(0, now - previous);
+      previous = now;
+      const follow = 1 - Math.exp(-delta / 120);
+      const targetX = hover ? tx : .5 + Math.sin(t * .33) * (.08 + idleDrift * .2);
+      const targetY = hover ? ty : .5 + Math.cos(t * .27) * (.06 + idleDrift * .2);
+      x += (targetX - x) * follow;
+      y += (targetY - y) * follow;
+      lensActivity += ((hover ? 1 : idleDrift) - lensActivity) * (1 - Math.exp(-delta / 270));
+    } else {
+      x+=(tx-x)*.12;y+=(ty-y)*.12;
+    }
     gl.uniform1f(uniforms.uTime,t);
     gl.uniform2f(uniforms.uPointer,title?x:2*x-1,title?y:2*y-1);
     if(title){
       const entrance=Math.min(1,Math.max(0,(t-.55)/3.25));
       gl.uniform1f(uniforms.uIntro,(1-entrance)**2);
       gl.uniform1f(uniforms.uReveal,Math.min(1,entrance*1.8));
-      gl.uniform1f(uniforms.uPointerActive,hover);
+      gl.uniform1f(uniforms.uPointerActive,lensActivity);
     }
     gl.drawArrays(gl.TRIANGLES,0,3);
     board.classList.add('effect-ready');

@@ -16,15 +16,6 @@ html, body, #stage { width: 100%; height: 100%; overflow: hidden; }
   body, a, button, .card, .orbit-container[data-draggable], .orbit-item[data-clickable] { cursor: url("assets/cursor.svg") 3 2, auto; }
 }
 .warp-title { position: relative; width: max-content; }
-/* Move the text and its warp canvas together; the name and entry prompt stay anchored. */
-@media (prefers-reduced-motion: no-preference) {
- .home .warp-title { animation: home-title-drift 8s ease-in-out infinite; transform-origin: left center; }
-}
-@keyframes home-title-drift {
- 0%, 100% { transform: translate(0,0) rotate(0); }
- 32% { transform: translate(.18em,-.085em) rotate(-.75deg); }
- 67% { transform: translate(-.075em,-.035em) rotate(.45deg); }
-}
 .warp-title b { font-weight: inherit; }
 .warp-title .effect { position: absolute; left: -7%; top: -18%; width: 114%; height: 136%; pointer-events: none; }
 .effect-ready .warp-title b { color: transparent; }
