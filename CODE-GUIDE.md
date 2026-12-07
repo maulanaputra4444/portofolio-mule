@@ -26,6 +26,8 @@ Open `index.html` in a browser to run the site. In an editor, start with `app.js
 
 ## Button sound
 
+Hover feedback uses `assets/666herohero-click-21156.mp3`. The `pointerover` listener plays it once when a pointer enters a link or button. It skips touch events, pressed buttons, and movements between children of the same control.
+
 The shared `playButtonSound()` function in `app.js` plays `assets/notch.wav` after a visitor activates a control. The document click listener covers native links and buttons, including newly rendered navigation and gallery controls. Home clicks, taps and keypresses call `enterPortfolio()`, which plays `assets/introporto.wav` once during the transition to the dashboard. Orbit items call `playButtonSound()` from their activation callback. The orbit callback runs after the engine distinguishes a selection from a drag.
 
 ## How the animation files fit together

@@ -223,6 +223,17 @@ function enterPortfolio() {
  introSound.play().catch(() => {});
  location.hash = 'menu';
 }
+// Delegate hover feedback so links and buttons added during navigation work immediately.
+const hoverSound = new Audio('assets/666herohero-click-21156.mp3');
+hoverSound.preload = 'auto';
+document.addEventListener('pointerover', event => {
+ if (event.pointerType === 'touch' || event.buttons) return;
+ const control = event.target.closest('a[href], button:enabled');
+ // Moving from an icon to its label is still the same hover.
+ if (!control || (event.relatedTarget instanceof Node && control.contains(event.relatedTarget))) return;
+ hoverSound.currentTime = 0;
+ hoverSound.play().catch(() => {}); // Browsers may require a user gesture before allowing audio.
+});
 // Native links and buttons emit one click for mouse, touch or keyboard activation.
 // Orbit buttons play from their activation callback so dragging an item does not make a sound.
 document.addEventListener('click', event => {
