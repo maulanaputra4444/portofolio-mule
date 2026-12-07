@@ -1,3 +1,4 @@
+/* The orbit engine measures this container and positions each project relative to it. */
 .orbit-container {
   position: relative;
   margin-left: auto;
@@ -27,6 +28,7 @@
   pointer-events: none;
 }
 
+/* The engine writes transforms to the outer item. Hover effects use the inner element so the two transforms can coexist. */
 .orbit-item {
   position: absolute;
   top: 0;

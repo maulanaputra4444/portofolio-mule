@@ -1,3 +1,4 @@
+/* Shared colors, typography and the original board layouts. Later viewport rules adapt them to available space. */
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#090a0b;--ink:#fafafa;--soft:#aeafb0;--ease:cubic-bezier(.22,.75,.2,1)}
 body{cursor:default;caret-color:transparent;margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,Arial,sans-serif}button,a{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}a{cursor:pointer;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:5px}h1,h2,p{margin:0}h1,h2,.menu a{font-weight:800;letter-spacing:-.055em;line-height:1}.board{position:fixed;inset:0;overflow:auto;background:var(--bg);isolation:isolate}.board:focus{outline:0}.home,.dashboard,.about{height:100%;overflow:hidden}.entry{position:absolute;inset:0;width:100%;text-align:left}.portrait{position:absolute;height:108%;width:53%;object-fit:contain;object-position:center bottom;bottom:-1%;left:24%;pointer-events:none}.home .portrait{animation:fade 1s both}.identity,.prompt{position:absolute;animation:rise .75s .65s both}.identity{left:6.7%;bottom:14.5%}.identity strong{display:block;font-size:clamp(3rem,5.15vw,8rem);letter-spacing:-.055em;font-weight:800;line-height:1.04}.identity span,.prompt{color:var(--soft);font-weight:300}.identity span{font-size:clamp(1rem,2.16vw,3rem)}.prompt{right:8%;bottom:15.5%;font-size:clamp(.9rem,1.66vw,2rem);animation-delay:.95s}
 .dashboard{display:flex;align-items:center;justify-content:space-between;padding:5vw 9% 5vw 7.6%}.socials{display:grid;gap:1.3rem;border-block:1px solid #555;padding:2.3vw 0}.socials a{display:flex;align-items:center;gap:.8rem;font-size:clamp(.75rem,1.16vw,1.2rem)}.socials img{object-fit:contain;width:1.6em;height:1.6em}.menu{display:grid;text-align:right;gap:2.3vh}.menu a{display:block;font-size:clamp(3.8rem,min(7.1vw,12vh),10rem)}.menu a,.socials a,.return{opacity:.6;transition:opacity .22s,transform .35s var(--ease)}.menu a:is(:hover,:focus-visible),.socials a:is(:hover,:focus-visible),.return:is(:hover,:focus-visible){opacity:1;transform:translateX(-.4rem)}.return{position:absolute;right:9%;top:10%;font-weight:bold}.controls{position:absolute;z-index:2;right:8%;top:clamp(1rem,5vw,5rem);display:flex;align-items:center;gap:.5rem}.controls a,.download{display:inline-grid;place-items:center;min-height:44px;min-width:44px}.controls a:first-child{color:var(--soft);font-size:.9rem}.arrow{font:2rem/1 Arial}.inner{max-width:1750px;margin:auto;padding:clamp(5.5rem,6.5vw,8rem) 8% 8vh}.inner h1,.about h1{font-size:clamp(3.8rem,7.8vw,9rem)}.about .portrait{left:auto;right:-6%;width:52%;animation:rise .65s .16s both}.about article{position:relative;margin:10vh 0 0 8.5%;max-width:43%}.about h1{font-size:clamp(4rem,9vw,11rem);animation:rise .5s both}.about p{animation:rise .5s .1s both;line-height:1.65;margin:1.8rem 0;color:#d1d1d1;max-width:46ch}.about article a{display:inline-block;text-decoration:underline;animation:rise .5s .22s both}
@@ -21,6 +22,7 @@ html, body, #stage { width: 100%; height: 100%; overflow: hidden; }
 .dashboard .menu { gap: clamp(.35rem, 2.1vh, 1.6rem); }
 .dashboard .menu a { width: max-content; margin-left: auto; padding: .12em 0; min-height: 44px; font-size: clamp(2.1rem, min(4.9vw, 8.9vh), 5.25rem); }
 :root { --collection-main: #95b0c9; --collection-work: #d0ceae; --collection-other: #b2cfac; }
+/* The Projects link uses all three collection colors. The orbit backgrounds read the same custom properties. */
 .dashboard .menu a[href="#projects"] {
   opacity: 1;
   color: var(--collection-main);
@@ -98,6 +100,7 @@ dialog { max-height: 94dvh; overflow: hidden; }
 .portrait-frame { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .home:not(.effect-ready) .warp-title b { display: inline-block; animation: title-settle 1.25s .4s both; transform-origin: left center; }
 @keyframes title-settle { from { opacity: 0; transform: skewX(-13deg) scaleX(1.09); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+/* The navigation icons move slightly within their hit areas on hover and keyboard focus. */
 .controls.icon-nav { display:flex; align-items:center; gap:2px; padding:3px; border:1px solid #ffffff25; border-radius:100px; background:#121416d9; backdrop-filter:blur(12px); }
 .icon-nav .nav-icon, .icon-nav .nav-icon:first-child { width:42px; height:42px; min-width:42px; min-height:42px; border-radius:50%; color:#d5d9de; transition:background .22s,color .22s; }
 .nav-icon svg { width:18px; height:18px; transition:transform .25s var(--ease); }
@@ -107,6 +110,7 @@ dialog { max-height: 94dvh; overflow: hidden; }
 .nav-icon:nth-child(3):is(:hover,:focus-visible) svg { transform:translateX(2px); }
 .home:not(.effect-ready) .warp-title b { animation-duration:3.25s; }
 @font-face { font-family: 'Collection Unbounded'; src: url('assets/unbounded-labels.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+/* Project A uses tall cards on desktop and stacked cards on phones. The cropped labels scale with each card. */
 .collection-picker { position:absolute; inset:0; margin:auto; width:min(88.6vw,137dvh); aspect-ratio:1187 / 624; height:fit-content; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35%; }
 .collection-card[href="#main"] { --wash:var(--collection-main); --shade:#465a6e; }
 .collection-card[href="#work"] { --wash:var(--collection-work); --shade:#777660; }
@@ -192,6 +196,7 @@ dialog { max-height: 94dvh; overflow: hidden; }
  .profile-tools li,.profile-skills li { font-size:.66rem; }
  .about .portrait-frame { opacity:.14; }
 }
+/* The Experience page places a non-interactive canvas behind its responsive card grid. */
 .dark-veil-canvas { position:absolute; inset:0; z-index:-1; display:block; width:100%; height:100%; pointer-events:none; }
 .experience-layout { width:min(92%,96rem); height:100%; margin:auto; padding:clamp(3.6rem,10dvh,7rem) 0 4dvh; display:flex; flex-direction:column; justify-content:center; gap:clamp(1rem,4dvh,3rem); }
 .experience-layout h1 { font-size:clamp(2.4rem,min(6vw,9dvh),6.5rem); }

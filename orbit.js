@@ -36,6 +36,7 @@ const EASINGS = {
 
 const easeOutQuint = t => 1 - Math.pow(1 - t, 5);
 
+// Create one orbit instance. Its closure keeps timing, drag state, path samples and card elements private to the board.
 const createEngine = (root, config, setAspect) => {
   const query = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const st = {
@@ -70,11 +71,13 @@ const createEngine = (root, config, setAspect) => {
   };
   st.speed = st.reduced || config.current.paused ? 0 : 1;
 
+  // Cache the elements that will be updated each frame.
   const collect = () => {
     st.items = Array.from(root.querySelectorAll('[data-orbit-item]')).map(el => ({ el, t: '', o: '', z: '' }));
     st.strokes = Array.from(root.querySelectorAll('[data-orbit-stroke]'));
   };
 
+  // Sample the SVG path once so cards can be positioned without measuring the path on every frame.
   const build = () => {
     const cfg = config.current;
     const path = root.querySelector('[data-orbit-path]');
@@ -123,6 +126,7 @@ const createEngine = (root, config, setAspect) => {
     setAspect((x1 - x0 + margin * 2) / (y1 - y0 + margin * 2));
   };
 
+  // Fit the sampled path and scaled cards inside the current viewport region.
   const layout = () => {
     const cfg = config.current;
     st.width = root.clientWidth;
@@ -208,6 +212,7 @@ const createEngine = (root, config, setAspect) => {
     }
   };
 
+  // Turn each card’s position along the ellipse into screen coordinates, depth, size, opacity and drawing order.
   const render = now => {
     const cfg = config.current;
     if (!st.lut || !st.scale) return;
@@ -256,6 +261,7 @@ const createEngine = (root, config, setAspect) => {
     if (introRunning) applyDash(easeOutQuint(clamp(elapsed / INTRO_SPREAD, 0, 1)));
   };
 
+  // Advance the orbit clock, ease the speed during interaction and draw the next frame.
   const frame = now => {
     st.raf = 0;
     if (st.destroyed) return;
@@ -401,6 +407,7 @@ const createEngine = (root, config, setAspect) => {
     wake();
   };
 
+  // Distinguish a drag from a click so releasing a dragged card does not accidentally open a project.
   const endDrag = (e, cancelled) => {
     const d = st.drag;
     if (!d || e.pointerId !== d.id) return;
@@ -424,6 +431,7 @@ const createEngine = (root, config, setAspect) => {
   const onUp = e => endDrag(e, false);
   const onCancel = e => endDrag(e, true);
 
+  // Activate the chosen index through the callback supplied by collections.js.
   const activate = index => {
     const cfg = config.current;
     if (index < 0) return;
@@ -509,6 +517,7 @@ const createEngine = (root, config, setAspect) => {
     wake();
   };
 
+  // Release input handlers, frame callbacks and observers when the router retires this orbit.
   const destroy = () => {
     st.destroyed = true;
     if (st.raf) cancelAnimationFrame(st.raf);

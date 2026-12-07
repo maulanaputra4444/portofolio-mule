@@ -30,6 +30,7 @@ function mountEffect(board, view) {
     uniforms[name.split('[')[0]] = gl.getUniformLocation(program, name);
   }
   const about = view === 'about';
+  // Shader uniforms are inputs shared by all pixels in a frame. Choose the title, About Me or dashboard settings here.
   const settings = title
     ? {uSpeed: .6, uWarpStrength: .32, uWarpScale: 1, uPointerInfluence: .55, uPointerStrength: .9, uRefraction: .009, uChromatic: .45, uMotion: 1}
     : about
@@ -52,6 +53,7 @@ function mountEffect(board, view) {
     }
   }
   const texture = title ? gl.createTexture() : null;
+  // Match the drawing buffer to the visible canvas. For the title, redraw the lettering into a texture at the new size.
   function resize() {
     const ratio = title ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 1, 1050 / Math.max(1,canvas.clientWidth));
     canvas.width = Math.max(1,Math.round(canvas.clientWidth * ratio));
@@ -89,6 +91,7 @@ function mountEffect(board, view) {
   });
   board.addEventListener('pointerleave',()=>{hover=0;tx=ty=.5;});
   const start=performance.now();
+  // Smooth the pointer position and update elapsed time. Only the Home title uses the timed warp reveal.
   function draw(now) {
     if(!board.isConnected){observer.disconnect();release();return;}
     const t=(now-start)/1000;

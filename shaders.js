@@ -1,4 +1,5 @@
 // Fragment shaders adapted from David Haz's React Bits. See REACT-BITS-LICENSE.md.
+// GPU pixel shader for Home. It samples the title texture at displaced coordinates to bend the letters.
 const warpFragment = `#version 300 es
 precision highp float;
 
@@ -141,6 +142,7 @@ void main() {
   fragColor = vec4(color, a) * uReveal;
 }
 `;
+// GPU pixel shader for Color Bends. It combines warped color bands and grain using the uniforms supplied by effects.js.
 const bendsFragment = `#version 300 es
 precision highp float;
 

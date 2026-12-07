@@ -7,6 +7,7 @@ void main() {
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }`;
 
+// First rendering pass. Compute the flowing veil pattern into a smaller texture.
 const FIELD = `#version 300 es
 precision highp float;
 uniform vec2 uView;
@@ -87,6 +88,7 @@ void main() {
   outColor = vec4(veil, 1.0);
 }`;
 
+// Second rendering pass. Color and light the field texture at the output resolution.
 const COMPOSITE = `#version 300 es
 precision highp float;
 uniform sampler2D uField;
@@ -290,6 +292,7 @@ return function mount(container, {
     const texture = gl.createTexture();
     const framebuffer = gl.createFramebuffer();
     const target = { width: 0, height: 0 };
+    // Allocate the intermediate texture at the quality-adjusted dimensions when the board changes size.
     const sizeTarget = (width, height) => {
       if (target.width === width && target.height === height) return;
       target.width = width;
@@ -403,6 +406,7 @@ return function mount(container, {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // Advance the veil and its optional pointer response while respecting visibility and reduced motion.
     const frame = now => {
       raf = 0;
       if (!visible || document.hidden) return;

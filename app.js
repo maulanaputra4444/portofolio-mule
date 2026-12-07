@@ -1,3 +1,4 @@
+// Project keys are used in URLs and collection lists. Media filenames here are relative to assets/.
 const projects = {
   korea: { title: 'Korea', group: 'milestones', images: photos.korea, document: 'scientific-achievement.pdf', copy: 'Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp · June 2023.' },
   robotics: { title: 'Robotics workshop', group: 'milestones', images: photos.robotics, copy: 'Building, wiring and testing small robots together.' },
@@ -15,6 +16,7 @@ const projects = {
   seandainya: { title: 'Seandainya', group: 'audio', images: photos.quincent.slice(0,-1), track: 'seandainya.mp3', copy: 'A cover by Quincent.' }
 };
 const groups = { tech: 'Tech', photography: 'Photography and Editing', audio: 'Audio and Music' };
+// Board IDs stay stable for bookmarked URLs, even when their visible menu labels change.
 const mainLinks = ['about','milestones','projects','cv'];
 const valid = new Set(['home','menu',...mainLinks,...Object.keys(groups),...Object.keys(collections)]);
 const stage = document.querySelector('#stage');
@@ -36,6 +38,7 @@ const socialLinks = [
 const boardNames={about:'about me',milestones:'experience',cv:'cv'};
 let orbitEngine;
 let stopBoardBackground;
+// Choose navigation destinations from the current board and its sibling boards.
 function controls(id) {
  const nested=Object.hasOwn(collections,id)||Object.hasOwn(groups,id);
  const siblings=Object.hasOwn(collections,id)?Object.keys(collections):Object.hasOwn(groups,id)?Object.keys(groups):mainLinks;
@@ -43,19 +46,24 @@ function controls(id) {
  const back=nested?'projects':(siblings[siblings.indexOf(id)-1]||'menu');
  return `<nav class="controls icon-nav" aria-label="Board navigation">${navButton('menu','home','Dashboard')}${navButton(back,'left','Back to '+(boardNames[back]||back))}${navButton(next,'right','Next: '+(boardNames[next]||next))}</nav>`;
 }
+// Cards use a photo when one exists and a typographic cover when it does not.
 function tile(href,title,image,mark='') {
  const visual = image ? `<img src="assets/${image}" alt="">` : `<span aria-hidden="true" class="typecover">${mark.replaceAll('<','&lt;')}</span>`;
  return link(href, visual+`<span class="caption">${title}</span>`,'card');
 }
+// The original discipline galleries select projects by their group field.
 function records(group) { return Object.entries(projects).filter(([,p])=>p.group===group); }
+// Include both the group and project key so a gallery detail can be bookmarked.
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
 const bendsCanvas = '<canvas class="effect bends" aria-hidden="true"></canvas>';
+// These entries are displayed in order. Set image to a page-relative URL when the final photos are ready.
 const experiences = [
  {title:'APEC Workshop in South Korea (2023)', description:'Joined the APEC Summer Camp in South Korea to solve problems through robotics.', certificate:'scientific-achievement.pdf', image:''},
  {title:'International Robotic Competition PRG (2023)', description:'Won three gold medals at the Putrajaya Robotic Games in Malaysia.', certificate:'putrajaya.pdf', image:''},
  {title:'VONTASTIC Founding Member', description:'Founding member of VONTASTIC, the robotics club at SMAN 2 Cibinong, established in 2023.', image:''},
  {title:'IPB Music Of Vocation Member (2024–2025)', description:'Staff member of the Music Division.', image:''}
 ];
+// Build one card per experience and add a certificate link only when the entry has a PDF.
 function experienceContent() {
  const cards=experiences.map(({title,description,certificate,image},index)=>
   `<li class="experience-card" style="--order:${index}">
@@ -65,6 +73,7 @@ function experienceContent() {
   </li>`).join('');
  return `<canvas class="dark-veil-canvas" aria-hidden="true"></canvas>${controls('milestones')}<div class="experience-layout"><h1>experience</h1><ul class="experience-grid">${cards}</ul></div>`;
 }
+// The profile owns its biography, skill names and labeled tool icons. Icon files live in assets/tools/.
 function aboutContent() {
  const skills = ['Creative Media', 'Sysadmin', 'CAD Modelling', 'Robotics', 'Music & Audio Producer'];
  const tools = [
@@ -83,6 +92,7 @@ function aboutContent() {
   ${link('projects','explore my projects →','profile-projects')}
  </article>`;
 }
+// Build the HTML for one board. Effects are mounted later, once their canvases have measurable dimensions.
 function content(id) {
  if(id==='home') return `<button class="entry" aria-label="Enter portfolio">${portrait}<span class="identity"><strong class="warp-title"><b>Portofolio</b><canvas class="effect" aria-hidden="true"></canvas></strong><span>Maulana Putra Wibawa</span></span><span class="prompt">click anything to continue...</span></button>`;
  if(id==='menu') return bendsCanvas+('<nav class="controls icon-nav" aria-label="Home navigation">'+navButton('home','home','Back to home')+'</nav>')+`<div class="socials">${socialLinks.map(([icon,label,url,text])=>`<a href="${url}" aria-label="${label}: ${text}" ${icon==='mail'?'':'target="_blank" rel="noopener"'}><img src="assets/${icon}-mark.svg" alt="">${text}</a>`).join('')}</div><nav class="menu" aria-label="Main menu">${mainLinks.map(x=>link(x,boardNames[x]||x)).join('')}</nav>`;
@@ -93,12 +103,14 @@ function content(id) {
  if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
 }
+// Stop audio immediately, then clear the dialog and restore focus after the exit animation.
 function closeDetail(){
  if(!modal.open||modal.classList.contains('leaving')) return;
  modal.querySelector('audio')?.pause();
  modal.classList.add('leaving');
  closeTimer=setTimeout(()=>{modal.close();modal.classList.remove('leaving');story.replaceChildren();if(lastCard?.isConnected)lastCard.focus({preventScroll:true});},reduced.matches?0:210);
 }
+// Populate the persistent dialog from one project record, including only the media that record supplies.
 function showDetail(key){
  clearTimeout(closeTimer);modal.classList.remove('leaving');
  const p=projects[key];
@@ -117,6 +129,7 @@ function showDetail(key){
    caption.firstElementChild.onclick=()=>display(index-1);
    caption.lastElementChild.onclick=()=>display(index+1);
   }
+  // Wrap gallery indexes in both directions so the previous button also works on the first photo.
   function display(next){
    index=(next+images.length)%images.length;
    image.src='assets/'+images[index];
@@ -128,6 +141,7 @@ function showDetail(key){
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
 }
+// Read #board/project. A board change replaces the section; a project-only change updates the dialog in place.
 function render(){
  const [raw,key]=location.hash.slice(1).split('/');
  const id=valid.has(raw)?raw:'home';
@@ -159,6 +173,7 @@ function render(){
      seed: 0, enableMouseInteraction: false
    });
   }
+  // Disable input on the outgoing board immediately, but keep its background alive until the crossfade finishes.
   if(old){
    old.inert=true;old.setAttribute('aria-hidden','true');
    const duration=reduced.matches?0:400;
@@ -172,10 +187,12 @@ function render(){
  else closeDetail();
  activeProject=project;
 }
+// Go back when the visitor opened an overlay here. For a direct detail URL, replace it with the parent board URL.
 function dismiss(){
  if(history.state?.overlay)history.back();
  else {history.replaceState(null,'','#'+current);render();}
 }
+// Delegate clicks to the persistent stage so newly rendered cards do not need separate click listeners.
 stage.addEventListener('click',event=>{
  if(current==='home'){event.preventDefault();location.hash='menu';return;}
  const card=event.target.closest('a[href*="/"]');
@@ -187,6 +204,7 @@ document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preven
 modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
 modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
 document.querySelector('#dismiss').addEventListener('click',dismiss);
+// Handle direct hash links as well as browser Back and Forward navigation.
 window.addEventListener('hashchange',render);
 window.addEventListener('popstate',render);
 render();

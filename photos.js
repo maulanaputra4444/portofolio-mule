@@ -1,3 +1,4 @@
+// Each array lists gallery filenames in display order. Multiple boards can reference the same collection.
 const photos = {
   "korea": [
     "korea-1.webp",

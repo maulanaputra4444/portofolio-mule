@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a0b"><title>Maulana Putra Wibawa — Portofolio</title>
+<!-- Fetch the portrait early for the first reveal. Load portfolio styles after the base orbit styles. -->
 <link rel="preload" as="image" href="assets/portrait.webp"><link rel="stylesheet" href="orbit.css"><link rel="stylesheet" href="style.css">
+<!-- Deferred scripts run in this order after the HTML is parsed. app.js runs last and renders the initial route. -->
 <script defer src="shaders.js"></script><script defer src="effects.js"></script><script defer src="photos.js"></script><script defer src="dark-veil.js"></script><script defer src="threads.js"></script><script defer src="orbit.js"></script><script defer src="collections.js"></script><script defer src="app.js"></script>
 </head>
 <body>
+<!-- Each board is inserted into this persistent stage. The dialog below it can show a project without replacing its board. -->
 <main id="stage"></main>
 <dialog id="detail" aria-labelledby="detail-title"><div class="sheet"><button id="dismiss" aria-label="Close project">×</button><div id="story"></div></div></dialog>
 <noscript>Please enable JavaScript to explore this portfolio.</noscript>

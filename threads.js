@@ -1,6 +1,7 @@
 // Threads by React Bits. Adapted for this single-document portfolio.
 // See REACT-BITS-LICENSE.md. Options below use the upstream defaults.
 const mountThreads = (() => {
+// Place each thread along a noisy curve. Each instance uses a different offset within the band.
 const LINE_VERTEX = `#version 300 es
 precision highp float;
 in vec2 aPoint;
@@ -103,6 +104,7 @@ void main() {
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }`;
 
+// Combine the rendered lines with the configured edge fade and opacity.
 const SCREEN_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -313,6 +315,7 @@ return function mount(container, {
       return [r / 255, g / 255, b / 255];
     };
 
+    // Convert the collection palette to GPU color values, reusing the result until the color key changes.
     const resolveColors = s => {
       if (s.colorKey === state.colorKey) return;
       state.colorKey = s.colorKey;
@@ -320,6 +323,7 @@ return function mount(container, {
       state.accent = s.accentColor === undefined || s.accentColor === null ? state.color : toRgb(s.accentColor);
     };
 
+    // Build the thin strip of triangles reused to draw each thread.
     const buildStrip = segments => {
       if (segments === state.segments) return;
       state.segments = segments;
@@ -413,6 +417,7 @@ return function mount(container, {
       gl.bindVertexArray(null);
     };
 
+    // Advance time and pointer smoothing only while another frame is needed.
     const frame = now => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
