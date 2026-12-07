@@ -26,7 +26,7 @@ Open `index.html` in a browser to run the site. In an editor, start with `app.js
 
 ## Button sound
 
-The shared `playButtonSound()` function in `app.js` plays `assets/notch.wav` after a visitor activates a control. The document click listener covers native links and buttons, including newly rendered navigation and gallery controls. Home’s any-key shortcut and the orbit’s activation callback call the same function directly. The orbit callback runs after the engine distinguishes a selection from a drag.
+The shared `playButtonSound()` function in `app.js` plays `assets/notch.wav` after a visitor activates a control. The document click listener covers native links and buttons, including newly rendered navigation and gallery controls. Home clicks, taps and keypresses call `enterPortfolio()`, which plays `assets/introporto.wav` once during the transition to the dashboard. Orbit items call `playButtonSound()` from their activation callback. The orbit callback runs after the engine distinguishes a selection from a drag.
 
 ## How the animation files fit together
 

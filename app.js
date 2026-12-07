@@ -214,21 +214,30 @@ function playButtonSound() {
  buttonSound.currentTime = 0;
  buttonSound.play().catch(() => {}); // Navigation still works if the browser blocks audio.
 }
+// Home uses its own sound for both pointer and keyboard entry. Play during the gesture to allow browser audio.
+const introSound = new Audio('assets/introporto.wav');
+introSound.preload = 'auto';
+function enterPortfolio() {
+ if (location.hash === '#menu') return;
+ introSound.currentTime = 0;
+ introSound.play().catch(() => {});
+ location.hash = 'menu';
+}
 // Native links and buttons emit one click for mouse, touch or keyboard activation.
 // Orbit buttons play from their activation callback so dragging an item does not make a sound.
 document.addEventListener('click', event => {
  const control = event.target.closest('a[href], button:enabled');
- if (control && !control.hasAttribute('data-orbit-item')) playButtonSound();
+ if (control && !control.matches('.entry, [data-orbit-item]')) playButtonSound();
 });
 // Delegate clicks to the persistent stage so newly rendered cards do not need separate click listeners.
 stage.addEventListener('click',event=>{
- if(current==='home'){event.preventDefault();location.hash='menu';return;}
+ if(current==='home'){event.preventDefault();enterPortfolio();return;}
  const card=event.target.closest('a[href*="/"]');
  if(card?.hash.startsWith('#'+current+'/')&&!event.ctrlKey&&!event.metaKey){
   event.preventDefault();history.pushState({overlay:true},'',card.hash);render();
  }
 });
-document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preventDefault();playButtonSound();location.hash='menu';}});
+document.addEventListener('keydown',e=>{if(current==='home'&&!e.repeat){e.preventDefault();enterPortfolio();}});
 modal.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
 modal.addEventListener('click',e=>{if(e.target===modal)dismiss();});
 document.querySelector('#dismiss').addEventListener('click',dismiss);
