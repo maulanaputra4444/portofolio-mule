@@ -67,20 +67,20 @@ function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.image
 const bendsCanvas = '<canvas class="effect bends" aria-hidden="true"></canvas>';
 // These entries are displayed in order. Set image to a page-relative URL when the final photos are ready.
 const experiences = [
- {title:'APEC Workshop in South Korea (2023)', description:'Joined the APEC Summer Camp in South Korea to solve problems through robotics.', certificate:'scientific-achievement.pdf', image:''},
- {title:'International Robotic Competition PRG (2023)', description:'Won three gold medals at the Putrajaya Robotic Games in Malaysia.', certificate:'putrajaya.pdf', image:''},
- {title:'VONTASTIC Founding Member', description:'Founding member of VONTASTIC, the robotics club at SMAN 2 Cibinong, established in 2023.', image:''},
- {title:'IPB Music Of Vocation Member (2024–2025)', description:'Staff member of the Music Division.', image:''}
+ {title:'VONTASTIC Founding Member', description:'VONTASTIC is the robotics club of SMAN 2 Cibinong, founded in <strong>2023</strong>.', image:''},
+ {title:'APEC Workshop in South Korea', description:'Joined <strong>APEC Summer Camp</strong> as part of a problem-solving workshop using robotics <strong>(2023)</strong>.', certificate:'scientific-achievement.pdf', image:''},
+ {title:'International Robotic Competition', description:'Won <strong>3 gold medals</strong> at the Putrajaya Robotic Games in Malaysia <strong>(2023)</strong>.', certificate:'putrajaya.pdf', image:''},
+ {title:'IPB Music Of Vocation Member', description:'Music Division staff member <strong>(2024–2025)</strong>.', image:''}
 ];
-// Build one card per experience and add a certificate link only when the entry has a PDF.
+// Keep the accessible title inside the photo panel and the description and certificate below it.
 function experienceContent() {
  const cards=experiences.map(({title,description,certificate,image},index)=>
   `<li class="experience-card" style="--order:${index}">
-   <div class="experience-image" aria-hidden="true">${image?`<img src="${image}" alt="">`:''}</div>
-   <div class="experience-copy"><h2>${title}</h2><p>${description}</p>
-   ${certificate?`<a class="experience-certificate" href="assets/${certificate}" target="_blank" rel="noopener" aria-label="Open certificate for ${title}">Open certificate <span aria-hidden="true">↗</span></a>`:''}</div>
+   <div class="experience-image">${image?`<img src="${image}" alt="">`:''}<h2>${title}</h2></div>
+   <div class="experience-copy"><p>${description}</p>
+   ${certificate?`<a class="experience-certificate" href="assets/${certificate}" target="_blank" rel="noopener" aria-label="View certificates for ${title}">View Certificates</a>`:''}</div>
   </li>`).join('');
- return `<canvas class="dark-veil-canvas" aria-hidden="true"></canvas>${controls('milestones')}<div class="experience-layout"><h1>experience</h1><ul class="experience-grid">${cards}</ul></div>`;
+ return `<canvas class="dark-veil-canvas" aria-hidden="true"></canvas>${controls('milestones')}<div class="experience-layout"><h1>Experience</h1><ul class="experience-grid">${cards}</ul></div>`;
 }
 // The profile owns its biography, skill names and labeled tool icons. Icon files live in assets/tools/.
 function aboutContent() {

@@ -83,6 +83,8 @@ function mountEffect(board, view) {
   }
   const observer = new ResizeObserver(resize);
   observer.observe(canvas); resize();
+  // Refresh the Home lettering once Unbounded loads, even if the viewport size stays fixed.
+  if (title) document.fonts.ready.then(() => { if (board.isConnected && !gl.isContextLost()) resize(); });
   let x=.5,y=.5,tx=.5,ty=.5,hover=0,frame=0;
   board.addEventListener('pointermove', e=>{
     const rect=canvas.getBoundingClientRect();
