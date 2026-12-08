@@ -40,6 +40,8 @@ let lastCard;
 const link = (id,label,cls='') => `<a href="#${id}" class="${cls}">${label}</a>`;
 const portrait = '<span class="portrait-frame"><img class="portrait" src="assets/portrait.webp" alt="Black-and-white portrait of Maulana Putra Wibawa"></span>';
 const socialLinks = [
+ // Each row supplies the icon filename prefix, accessible label, destination and visible text.
+ ['linkedin','LinkedIn','https://www.linkedin.com/in/maulana-putra-223973207','Maulana Putra Wibawa'],
  ['instagram','Instagram','https://www.instagram.com/maulanaputra4444/','maulanaputra4444'],
  ['whatsapp','WhatsApp','https://wa.me/6281389303662','+62 813 8930 3662'],
  ['mail','Email','mailto:maulanaputra4444@gmail.com','maulanaputra4444@gmail.com']
