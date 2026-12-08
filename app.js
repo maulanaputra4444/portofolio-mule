@@ -95,8 +95,7 @@ function aboutContent() {
  ];
  return `<article class="profile">
   <header class="profile-intro"><h1>about me</h1>
-   <p>I’m <strong>Maulana Putra Wibawa</strong>, a Media Production student at Universitas Indonesia who loves taking things apart just to see how they tick—and then building something new out of the pieces.</p>
-   <p>Fueled by endless curiosity, my projects span both hardware, code, and canvas. On the tech side, I build websites, apps, and DIY gadgets. On the creative side, I shoot photography, edit video, and produce music. I’m always looking for new ways to blend technical problem-solving with artistic expression.</p>
+   <p>I'm <strong>Maulana Putra Wibawa</strong>, a Media Production student at Universitas Indonesia. Driven by curiosity, I spend my time bridging tech and art: building gadgets, coding web apps, disassembling electronics, shooting photos, editing, and making music.</p>
   </header>
   <section class="profile-skills"><h2>Skills</h2><ul>${skills.map(skill=>`<li>${skill}</li>`).join('')}</ul></section>
   <section class="profile-tools"><h2>Tools</h2><ul>${tools.map(([label,icon])=>`<li><img src="assets/tools/${icon}.svg" alt=""><span>${label}</span></li>`).join('')}</ul></section>
