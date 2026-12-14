@@ -237,3 +237,46 @@ dialog { max-height: 94dvh; overflow: hidden; }
  .cv .inner { padding-block:.4rem; }
  .cv .cv-paper { line-height:1.15; gap:.06rem 1rem; }
 }
+
+/* Let the hardware silhouettes float directly over the orbit. */
+.orbit-item-inner:has(canvas) { background:transparent; border:0; box-shadow:none; overflow:visible; }
+.orbit-item canvas { width:100%; height:100%; pointer-events:none; background:center / contain no-repeat; filter:drop-shadow(0 8px 12px #0008); }
+[data-key="muleserver"] canvas { filter:brightness(1.55) drop-shadow(0 0 9px #b5d8ff52); }
+[data-key="campus"] .orbit-image { object-fit:contain; padding:5%; }
+.track-picker { font:inherit; max-width:100%; color:white; background:#25292e; border:1px solid #50565d; padding:.35rem; border-radius:.45rem; }
+#story label, #story .certificate { font-size:clamp(.72rem,1.7dvh,.94rem); }
+#story h2 { overflow-wrap:anywhere; }
+#story .certificate { text-underline-offset:.24em; margin-bottom:.25rem; }
+
+/* Give each slide the space left after the heading, player and slide controls. */
+.viewer { width:100%; height:min(57dvh,36rem); }
+.viewer figcaption { flex:none; }
+.media-frame { position:relative; width:100%; min-height:0; flex:1; }
+.media-frame img { height:100%; object-fit:contain; }
+.hardware { display:flex; flex-direction:column; border-radius:1rem; background:radial-gradient(ellipse at 50% 42%,#414e60,#20252e 66%,#1a1e24); }
+.model-stage { position:relative; flex:1; min-height:0; overflow:hidden; border-radius:inherit; }
+.model-stage canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+.model-stage canvas:active { cursor:grabbing; }
+.model-tools { display:flex; position:absolute; top:.45rem; right:.45rem; background:#090a0bb3; border-radius:2rem; }
+.model-tools button { width:36px; height:36px; font-size:1.15rem; }
+.model-tools button:nth-child(2) { font-size:.68rem; width:48px; }
+.model-info { padding:.45rem .8rem; color:#e0e6ee; text-align:center; font-size:clamp(.65rem,1.5dvh,.86rem); line-height:1.45; min-height:3.85em; background:#0c101666; border-radius:0 0 1rem 1rem; }
+.model-stage .model-pin { position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; font-size:.76rem; font-weight:600; border-radius:50%; background:#121922; border:2px solid white; box-shadow:0 0 0 5px #ffffff30,0 4px 10px #0006; }
+.model-pin:is(:hover,[aria-pressed="true"]) { color:#090a0b; background:#c4e3ff; }
+@media (max-width:600px) {
+ #story h2 { font-size:clamp(1.25rem,5.6vw,1.75rem); }
+ #story p { font-size:clamp(.72rem,1.65dvh,.9rem); line-height:1.45; }
+ .model-tools { position:static; align-self:center; }
+ .model-info { min-height:5.3em; }
+}
+@media (max-height:480px) and (orientation:landscape) {
+ /* Keep controls readable in landscape by placing the viewer beside its description. */
+ #story:has(.viewer) { display:block; position:relative; height:84dvh; padding-right:57%; }
+ #story:has(.viewer) h2 { padding:0; font-size:1.15rem; }
+ #story:has(.viewer) p { font-size:.69rem; line-height:1.4; }
+ #story .certificate, #story label { display:block; }
+ #story .viewer { position:absolute; right:0; top:0; width:54%; height:100%; margin:0; }
+ .model-tools { left:.25rem; right:auto; }
+ .model-info { font-size:.6rem; padding:.3rem; }
+ #dismiss { z-index:4; }
+}

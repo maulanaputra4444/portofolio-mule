@@ -10,6 +10,14 @@ Open `index.html` in a browser to run the site. In an editor, start with `app.js
 4. Choosing LoRa Meshtastic adds `#main/meshtastic` to browser history. `render()` sees that Main is already mounted and calls `showDetail('meshtastic')` to open the overlay.
 5. Closing the overlay returns to Main and restores keyboard focus to the project button. Leaving Main destroys the orbit engine. Its Threads background is released after the board fades out.
 
+## Project media and hardware models
+
+In `app.js`, `cover` overrides the first gallery image on an orbit button. Each entry in `images` is a filename under `assets/`. Use `recordings` for pairs of track names and audio filenames, and `links` for pairs of labels and destinations.
+
+In `models.js`, `showGallery()` places an interactive first slide before the photos when the project has a `model` key. `hardware` stores the initial viewing angles and marker coordinates. Each marker is attached to a point on the model and projected onto the screen after rotation or zoom.
+
+`buildRadio()` reads the single colored mesh in the supplied GLB. `assets/meshtastic.js` contains that file encoded as base64 for offline viewing. `buildTower()` assembles the ProDesk from the reference photo using Three.js shapes. Both use the same renderer. Static WebP covers provide a fallback on devices without WebGL 2.
+
 ## Where to make changes
 
 | Change | File and starting point |

@@ -1,7 +1,7 @@
 // Project A reads covers and teasers here. Project B uses the same collection keys and the ordered project IDs in items.
 const collections = {
   main: {
-    cover: photos.robotics[7],
+    cover: 'main-lab.webp',
     teaser: 'The projects I focus on most.',
     description: 'I build these projects to learn new skills, develop ideas, and explore technology and media with my own resources.',
     items: ['meshtastic', 'websites', 'muleserver']
@@ -10,7 +10,7 @@ const collections = {
     cover: photos.campus[1],
     teaser: 'Projects for clients, organizations, and submissions.',
     description: 'Robotics, campus events, freelance editing, and volunteer work.',
-    items: ['robotobo', 'pipetin', 'campus', 'smavo-in-action', 'freelance-edits', 'volunteer']
+    items: ['robotobo', 'pipetin', 'campus', 'mabim', 'smavo-in-action', 'freelance-edits', 'volunteer']
   },
   other: {
     cover: photos.personal.at(-1),
@@ -49,7 +49,8 @@ function orbitView(id) {
   const collection=collections[id];
   const tiles=collection.items.map((key,index)=>{
     const p=projects[key], image=p.cover||p.images?.[0];
-    const face=image?`<img class="orbit-image" src="assets/${image}" alt="" draggable="false">`:`<span class="orbit-monogram">${p.title.slice(0,2).toUpperCase()}</span>`;
+    // The two hardware cards share a renderer and retain their still covers without WebGL.
+    const face=p.model ? `<canvas data-model="${p.model}" width="320" height="320" style="background-image:url(assets/${image})"></canvas>` : image?`<img class="orbit-image" src="assets/${image}" alt="" draggable="false">`:`<span class="orbit-monogram">${p.title.slice(0,2).toUpperCase()}</span>`;
     return `<button type="button" class="orbit-item" data-orbit-item="${index}" data-key="${key}" data-clickable aria-label="${p.title}"><span class="orbit-item-inner">${face}</span></button>`;
   }).join('');
   return `<div class="orbit-container" data-draggable data-intro><svg data-orbit-svg class="orbit-path-svg" aria-hidden="true"><path data-orbit-path data-orbit-stroke d="M 170 500 A 330 145 0 1 0 830 500 A 330 145 0 1 0 170 500" transform="rotate(-15 500 500)" fill="none" stroke="#66717d"/></svg><div class="orbit-center-content"><h1>${id}</h1></div>${tiles}</div><aside class="collection-caption"><strong></strong><p>${collection.description}</p></aside>`;
@@ -62,7 +63,7 @@ function mountOrbit(board,id) {
   function preview(key) {
     const p=projects[key];
     caption.querySelector('strong').textContent=p?.title||'';
-    caption.querySelector('p').textContent=p ? (p.copy || '') : c.description;
+    caption.querySelector('p').textContent=p ? (p.summary || p.copy || '') : c.description;
     root.classList.toggle('previewing',Boolean(p));
   }
   root.addEventListener('pointerover',e=>preview(e.target.closest('[data-key]')?.dataset.key));
@@ -76,5 +77,6 @@ function mountOrbit(board,id) {
     onItemClick(index){playButtonSound();history.pushState({overlay:true},'','#'+id+'/'+c.items[index]);render();}
   }},()=>{});
   engine.refresh();
-  return engine;
+  const stopModels = animateModels(root);
+  return { destroy() { stopModels(); engine.destroy(); } };
 }

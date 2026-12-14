@@ -3,24 +3,61 @@ const projects = {
   korea: { title: 'Korea', group: 'milestones', images: photos.korea, document: 'scientific-achievement.pdf', copy: 'Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp · June 2023.' },
   robotics: { title: 'Robotics workshop', group: 'milestones', images: photos.robotics, copy: 'Building, wiring and testing small robots together.' },
   putrajaya: { title: 'Putrajaya Robotik Games', group: 'milestones', document: 'putrajaya.pdf', cover: 'putrajaya-cover.webp', copy: 'Speed Sumo · Malaysia' },
-  // Collection-only projects can start with a title. The orbit supplies a lettered cover until media is added.
-  robotobo: { title: 'Robotobo' },
+  // Gallery images, external links, recordings and model IDs are optional for each project.
+  robotobo: {
+    title: 'Robotobo', images: ['robotobo.webp', 'robotobo-otto.webp'],
+    copy: 'Robotobo was a collaboration between TOBO, SPICE and OXLAB. I worked on programming, CAD design and engineering.',
+    links: [['View schematic', 'assets/robotobo.pdf']]
+  },
   'smavo-in-action': { title: 'Smavo In Action 8.0' },
-  'freelance-edits': { title: 'Freelance Edits' },
+  'freelance-edits': { title: 'Freelance Edits', copy: 'A selection of freelance edits I made for clients.' },
   volunteer: { title: 'Volunteer' },
-  'game-composer': { title: 'Game Composer (Again, Pan)' },
-  bands: { title: 'Bands (Quincent, The Jorts)', images: photos.quincent, recordings: ['agony', 'seandainya'] },
+  mabim: {
+    title: 'Mabim 2026', images: ['mabim.webp'],
+    copy: 'I worked on the documentation team for MabimVoks UI 2026.',
+    links: [['View photos on Google Drive', 'https://drive.google.com/drive/folders/1ZmKL_fExEDSBTL0eoEEnQhD505ogtCw3?usp=drive_link']]
+  },
+  'game-composer': {
+    title: 'Game Composer (Again, Pan)', images: ['again-pan.webp'],
+    copy: 'I composed music for Again, Pan for GameJam+.',
+    recordings: [['Menu', 'menu.wav'], ['Menu 1', 'menu1.wav'], ['Slash', 'slash.wav']],
+    links: [['View pitch deck', 'assets/again-pan.pdf']]
+  },
+  bands: {
+    title: 'Bands (Quincent, The Jorts)', images: photos.quincent,
+    copy: 'My band side projects, Quincent and The Jorts.',
+    recordings: [['Quincent — Agony', 'agony.mp3'], ['Quincent — Seandainya', 'seandainya.mp3']],
+    links: [['The Jorts on Instagram', 'https://www.instagram.com/curiousjorts/']]
+  },
   uiartx: { title: 'UIARTX (Main Cast)' },
   prorientation: { title: 'Prorientation (Stage Manager)' },
   anggatron: { title: 'Anggatron', group: 'tech', mark: 'Anggatron', copy: 'Robotics and IoT project.' },
-  meshtastic: { title: 'LoRa Meshtastic', group: 'tech', mark: 'LoRa', copy: 'LoRa Meshtastic · Robotics and IoT.' },
-  pipetin: { title: 'Pipetin', group: 'tech', mark: 'Pipetin', copy: 'Robotics and IoT project.' },
-  muleserver: { title: 'Home Server', group: 'tech', mark: '>_', copy: 'Server project.' },
-  websites: { title: 'Web Design', group: 'tech', mark: '</>', copy: 'This portfolio brings a Penpot design into the browser as a single interactive document.' },
-  campus: { title: 'Jelajah Kampus', group: 'photography', images: photos.campus, copy: 'Scenes from Jelajah Kampus.' },
+  meshtastic: {
+    title: 'LoRa Meshtastic', group: 'tech', model: 'radio', cover: 'radio.webp',
+    images: ['main-lab.webp'], summary: 'A 915 MHz mesh node for off-grid messaging.',
+    copy: 'I built a mesh node with an ESP32 and a 915 MHz RFM95W radio running Meshtastic DIY V1 firmware. The nodes pass text messages between them without relying on cell towers.'
+  },
+  pipetin: {
+    title: 'Pipetin', group: 'tech', images: ['pipetin.webp', 'pipetin-logo.webp'],
+    copy: 'I worked on an IoT device for monitoring temperatures in a lab.'
+  },
+  muleserver: {
+    title: 'Home Server', group: 'tech', model: 'tower', cover: 'tower.webp',
+    images: ['prodesk.webp', 'server-dashboard.webp', 'server-terminal.webp'],
+    copy: 'I use an HP ProDesk 400 G2 MT running Debian 13 to host file syncing, media streaming and game servers at home.'
+  },
+  websites: {
+    title: 'Web Design', group: 'tech', images: ['portfolio-home.webp', 'portfolio-menu.webp'],
+    copy: 'I designed this portfolio in Penpot and built it as a single interactive page.',
+    links: [['Open portfolio', './index.html#home']]
+  },
+  campus: {
+    title: 'Jelajah Kampus', group: 'photography', cover: 'campus-logo.webp', images: photos.campus,
+    copy: 'I worked on the documentation team for Jelajah Kampus.'
+  },
   santunan: { title: 'Santunan', group: 'photography', images: photos.santunan, copy: 'A selection from the Santunan event.' },
   street: { title: 'Street photography', group: 'photography', images: photos.street, copy: 'A street gathering documented across three frames.' },
-  personal: { title: 'Solo Project (Music and Audio)', group: 'audio', images: photos.personal, copy: 'Personal music work and guitar imagery.' },
+  personal: { title: 'Solo Project (Music and Audio)', group: 'audio', images: photos.personal, copy: 'My personal music project.', links: [['Listen on YouTube', 'https://www.youtube.com/channel/UCJpAYtJVcbcpwzwUlyt1acA']] },
   agony: { title: 'Agony', group: 'audio', cover: photos.quincent.at(-1), images: [photos.quincent.at(-1)], track: 'agony.mp3', copy: 'A single by Quincent.' },
   seandainya: { title: 'Seandainya', group: 'audio', images: photos.quincent.slice(0,-1), track: 'seandainya.mp3', copy: 'A cover by Quincent.' }
 };
@@ -114,9 +151,11 @@ function content(id) {
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
 }
 // Stop audio immediately, then clear the dialog and restore focus after the exit animation.
+let releaseViewer;
 function closeDetail(){
  if(!modal.open||modal.classList.contains('leaving')) return;
  modal.querySelector('audio')?.pause();
+ releaseViewer?.();
  modal.classList.add('leaving');
  closeTimer=setTimeout(()=>{modal.close();modal.classList.remove('leaving');story.replaceChildren();if(lastCard?.isConnected)lastCard.focus({preventScroll:true});},reduced.matches?0:210);
 }
@@ -125,36 +164,29 @@ function showDetail(key){
  clearTimeout(closeTimer);modal.classList.remove('leaving');
  const p=projects[key];
  lastCard=board.querySelector(`[data-key="${key}"]`)||board.querySelector(`a[href="#${current}/${key}"]`);
- story.innerHTML=`<h2 id="detail-title">${p.title}</h2>`+
- (p.copy?`<p>${p.copy}</p>`:'')+
- (p.recordings?`<label>Recording <select class="track-picker">${p.recordings.map(id=>`<option value="${id}">Quincent — ${projects[id].title}</option>`).join('')}</select></label>
- <audio controls preload="none" aria-label="Selected recording" src="assets/${projects[p.recordings[0]].track}"></audio>`:'')+
- (p.track?`<audio controls preload="none" aria-label="${p.title}" src="assets/${p.track}"></audio>`:'')+
- (p.document?`<a class="certificate" href="assets/${p.document}" target="_blank" rel="noopener">View certificate ↗</a>`:'')+
- (p.images?.length||p.cover?'<figure class="viewer"><img alt=""><figcaption></figcaption></figure>':'');
- // The Bands entry reuses the existing recording records and a single player for both tracks.
- const picker=story.querySelector('.track-picker');
- if(picker)picker.onchange=()=>{story.querySelector('audio').src='assets/'+projects[picker.value].track;};
- const images=p.images || (p.cover ? [p.cover] : []);
- const viewer=story.querySelector('.viewer');
- if(viewer){
-  const image=viewer.querySelector('img'), caption=viewer.querySelector('figcaption');
-  let index=0;
-  if(images.length>1){
-   caption.innerHTML='<button aria-label="Previous photo">‹</button><span aria-live="polite"></span><button aria-label="Next photo">›</button>';
-   caption.firstElementChild.onclick=()=>display(index-1);
-   caption.lastElementChild.onclick=()=>display(index+1);
+ releaseViewer?.();
+ const links = p.links || (p.document ? [['View certificate', 'assets/'+p.document]] : []);
+ story.innerHTML = `<h2 id="detail-title">${p.title}</h2>` +
+  (p.copy ? `<p>${p.copy}</p>` : '') +
+  links.map(([label,url]) => `<a class="certificate" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
+ // One player per project keeps clips mutually exclusive and loads audio only on demand.
+ if (p.recordings || p.track) {
+  const tracks = p.recordings || [[p.title, p.track]];
+  if (tracks.length > 1) {
+   story.insertAdjacentHTML('beforeend', `<label>Recording <select class="track-picker">${tracks.map(([name,file]) =>
+    `<option value="${file}">${name}</option>`).join('')}</select></label>`);
   }
-  // Wrap gallery indexes in both directions so the previous button also works on the first photo.
-  function display(next){
-   index=(next+images.length)%images.length;
-   image.src='assets/'+images[index];
-   image.alt=p.title+', image '+(index+1);
-   if(images.length>1)caption.children[1].textContent=(index+1)+' / '+images.length;
-  }
-  display(0);
+  const audio = document.createElement('audio');
+  audio.controls = true;
+  audio.preload = 'none';
+  audio.src = 'assets/' + tracks[0][1];
+  audio.setAttribute('aria-label', p.title);
+  story.append(audio);
+  const picker = story.querySelector('select');
+  if (picker) picker.onchange = () => { audio.src = 'assets/' + picker.value; };
  }
  if(!modal.open)modal.showModal();
+ releaseViewer = showGallery(story, p);
  modal.scrollTop=0;
 }
 // Read #board/project. A board change replaces the section; a project-only change updates the dialog in place.
