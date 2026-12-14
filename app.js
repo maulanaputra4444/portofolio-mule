@@ -104,18 +104,18 @@ function records(group) { return Object.entries(projects).filter(([,p])=>p.group
 // Include both the group and project key so a gallery detail can be bookmarked.
 function projectTile(id,p) { return tile(p.group+'/'+id,p.title,p.cover||p.images?.[0],p.mark||p.title); }
 const bendsCanvas = '<canvas class="effect bends" aria-hidden="true"></canvas>';
-// These entries are displayed in order. Set image to a page-relative URL when the final photos are ready.
+// Photos are display-only. Only the separate certificate links open a document.
 const experiences = [
- {title:'VONTASTIC Founding Member', description:'VONTASTIC is the robotics club of SMAN 2 Cibinong, founded in <strong>2023</strong>.', image:''},
- {title:'APEC Workshop in South Korea', description:'Joined <strong>APEC Summer Camp</strong> as part of a problem-solving workshop using robotics <strong>(2023)</strong>.', certificate:'scientific-achievement.pdf', image:''},
- {title:'International Robotic Competition', description:'Won <strong>3 gold medals</strong> at the Putrajaya Robotic Games in Malaysia <strong>(2023)</strong>.', certificate:'putrajaya.pdf', image:''},
- {title:'IPB Music Of Vocation Member', description:'Music Division staff member <strong>(2024–2025)</strong>.', image:''}
+ {title:'VONTASTIC Founding Member', description:'VONTASTIC is the robotics club of SMAN 2 Cibinong, founded in <strong>2023</strong>.', image:'assets/experience-vontastic.webp', alt:'Wiring two small wheeled robots at a workbench'},
+ {title:'APEC Workshop in South Korea', description:'Joined <strong>APEC Summer Camp</strong> as part of a problem-solving workshop using robotics <strong>(2023)</strong>.', certificate:'scientific-achievement.pdf', image:'assets/experience-apec.webp', alt:'Students at the 2023 Global Gifted Problem Solving Camp'},
+ {title:'International Robotic Competition', description:'Won <strong>3 gold medals</strong> at the Putrajaya Robotic Games in Malaysia <strong>(2023)</strong>.', certificate:'putrajaya.pdf', image:'assets/experience-prg.webp', alt:'Gold award presentation at the Putrajaya Robotic Games'},
+ {title:'IPB Music Of Vocation Member', description:'Music Division staff member <strong>(2024–2025)</strong>.', image:'assets/experience-mov.webp', alt:'Music of Vocation logo'}
 ];
 // Keep the accessible title inside the photo panel and the description and certificate below it.
 function experienceContent() {
- const cards=experiences.map(({title,description,certificate,image},index)=>
+ const cards=experiences.map(({title,description,certificate,image,alt},index)=>
   `<li class="experience-card" style="--order:${index}">
-   <div class="experience-image">${image?`<img src="${image}" alt="">`:''}<h2>${title}</h2></div>
+   <div class="experience-image"><img src="${image}" alt="${alt}" draggable="false"><h2>${title}</h2></div>
    <div class="experience-copy"><p>${description}</p>
    ${certificate?`<a class="experience-certificate" href="assets/${certificate}" target="_blank" rel="noopener" aria-label="View certificates for ${title}">View Certificates</a>`:''}</div>
   </li>`).join('');

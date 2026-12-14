@@ -201,9 +201,16 @@ dialog { max-height: 94dvh; overflow: hidden; }
 .experience-layout h1 { font-size:clamp(2rem,min(3.8vw,7.4dvh),5rem); font-weight:400; letter-spacing:-.04em; }
 .experience-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:0; padding:0; gap:1.15vw; }
 .experience-card { min-width:0; animation:rise .5s calc(var(--order)*65ms) both; container-type:inline-size; }
-.experience-image { position:relative; display:flex; align-items:end; height:min(51dvh,162cqw); background:#808080; overflow:hidden; }
-.experience-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.experience-image h2 { position:relative; margin:0; padding:0 2% 3%; font-size:12.4cqw; font-weight:400; line-height:1.16; letter-spacing:-.04em; }
+.experience-image { position:relative; display:flex; align-items:end; height:min(51dvh,162cqw); background:#151619; overflow:hidden; }
+/* Keep each subject visible above its title as the card aspect ratio changes. */
+.experience-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.experience-image img[src$="vontastic.webp"] { object-position:68% center; }
+.experience-image img[src$="apec.webp"] { object-position:55% center; }
+.experience-image img[src$="prg.webp"] { object-position:54% 59%; }
+/* Frame the logo between the screenshot's status bar and profile buttons. */
+.experience-image img[src$="mov.webp"] { height:min(77%,110cqw); object-position:50% 36%; mask-image:linear-gradient(#000 76%,transparent); }
+.experience-image::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(transparent 35%,#08090b44 54%,#08090bd9 83%,#08090bf5); pointer-events:none; }
+.experience-image h2 { position:relative; z-index:2; margin:0; padding:0 2% 3%; font-size:12.4cqw; font-weight:400; line-height:1.16; letter-spacing:-.04em; }
 .experience-copy p { margin:.65rem 0 .25rem; color:#eee; font-size:clamp(.64rem,.73vw,.92rem); line-height:1.35; }
 .experience-certificate { display:inline-block; padding:.3em 0; font-size:clamp(.64rem,.73vw,.92rem); color:white; text-decoration:underline; text-underline-offset:.2em; }
 .milestones .dark-veil-canvas { opacity:.18; }
@@ -227,7 +234,7 @@ dialog { max-height: 94dvh; overflow: hidden; }
  .about .profile p { font-size:.72rem; }
  .about article.profile { gap:.2rem; }
  .profile-tools ul { row-gap:.2rem; }
- .experience-image { height:20dvh; }
+ .experience-image { height:22dvh; }
 }
 @media(max-height:510px) and (orientation:landscape) {
  .cv .inner { padding-block:.4rem; }
