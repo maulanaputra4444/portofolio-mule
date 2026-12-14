@@ -9,8 +9,8 @@ const collections = {
   work: {
     cover: photos.campus[1],
     teaser: 'Projects for clients, organizations, and submissions.',
-    description: 'Robotics, campus events, freelance editing, and volunteer work.',
-    items: ['robotobo', 'pipetin', 'campus', 'mabim', 'smavo-in-action', 'freelance-edits', 'volunteer']
+    description: 'Robotics, campus events, and freelance editing.',
+    items: ['robotobo', 'pipetin', 'campus', 'mabim', 'freelance-edits']
   },
   other: {
     cover: photos.personal.at(-1),

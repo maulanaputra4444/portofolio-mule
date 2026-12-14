@@ -9,9 +9,10 @@ const projects = {
     copy: 'Robotobo was a collaboration between TOBO, SPICE and OXLAB. I worked on programming, CAD design and engineering.',
     links: [['View schematic', 'assets/robotobo.pdf']]
   },
-  'smavo-in-action': { title: 'Smavo In Action 8.0' },
-  'freelance-edits': { title: 'Freelance Edits', copy: 'A selection of freelance edits I made for clients.' },
-  volunteer: { title: 'Volunteer' },
+  'freelance-edits': {
+    title: 'Freelance Edits', images: photos.freelance,
+    copy: 'A selection of freelance edits I made for clients.'
+  },
   mabim: {
     title: 'Mabim 2026', images: ['mabim.webp'],
     copy: 'I worked on the documentation team for MabimVoks UI 2026.',
@@ -53,7 +54,8 @@ const projects = {
   },
   campus: {
     title: 'Jelajah Kampus', group: 'photography', cover: 'campus-logo.webp', images: photos.campus,
-    copy: 'I worked on the documentation team for Jelajah Kampus.'
+    copy: 'I worked on the documentation team for Jelajah Kampus.',
+    links: [['View post on Instagram', 'https://www.instagram.com/p/DFom8ebzwc5/']]
   },
   santunan: { title: 'Santunan', group: 'photography', images: photos.santunan, copy: 'A selection from the Santunan event.' },
   street: { title: 'Street photography', group: 'photography', images: photos.street, copy: 'A street gathering documented across three frames.' },

@@ -1,5 +1,13 @@
 // Each array lists gallery filenames in display order. Multiple boards can reference the same collection.
 const photos = {
+  // The first still doubles as the Freelance Edits orbit thumbnail.
+  "freelance": [
+    "freelance-1.jpg",
+    "freelance-2.jpg",
+    "freelance-3.jpg",
+    "freelance-4.jpg",
+    "freelance-5.jpg"
+  ],
   "korea": [
     "korea-1.webp",
     "korea-2.webp",
