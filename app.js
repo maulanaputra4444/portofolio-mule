@@ -30,8 +30,6 @@ const projects = {
     recordings: [['Quincent — Agony', 'agony.mp3'], ['Quincent — Seandainya', 'seandainya.mp3']],
     links: [['The Jorts on Instagram', 'https://www.instagram.com/curiousjorts/']]
   },
-  uiartx: { title: 'UIARTX (Main Cast)' },
-  prorientation: { title: 'Prorientation (Stage Manager)' },
   anggatron: { title: 'Anggatron', group: 'tech', mark: 'Anggatron', copy: 'Robotics and IoT project.' },
   meshtastic: {
     title: 'LoRa Meshtastic', group: 'tech', model: 'radio', cover: 'radio.webp',
@@ -149,7 +147,15 @@ function content(id) {
  if(id==='projects') return controls(id)+categoriesView();
  if(Object.hasOwn(collections,id)) return '<canvas class="threads-canvas" aria-hidden="true"></canvas>'+controls(id)+orbitView(id);
  if(id==='milestones') return experienceContent();
- if(id==='cv') return controls(id)+`<div class="inner"><h1>cv</h1><article class="cv-paper"><h2>Maulana Putra Wibawa</h2><p>Technology · Photography · Music</p><h3>Selected projects</h3><p>Anggatron, LoRa Meshtastic and Pipetin<br>Robotics and IoT</p><p>Jelajah Kampus and Santunan<br>Photography and editing</p><p>Agony and Seandainya<br>Music with Quincent</p><h3>Milestones</h3><p>Scientific Achievement Award · Global Gifted Problem Solving Skill Improvement Camp, June 2023<br>Putrajaya Robotik Games Malaysia · Speed Sumo</p><h3>Contact</h3><p>maulanaputra4444@gmail.com</p></article><div class="cv-actions"><a class="download" href="assets/maulana-cv.pdf" download>Download CV ↓</a></div></div>`;
+ // Keep the page preview static. Both actions use the same original résumé.
+ if(id==='cv') return controls(id)+`<div class="inner">
+  <h1>cv</h1>
+  <img class="cv-preview" src="assets/maulana-cv.png" alt="Maulana Putra Wibawa’s CV. Open the PDF to read the full document or zoom in.">
+  <div class="cv-actions">
+   <a href="assets/maulana-cv.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+   <a class="download" href="assets/maulana-cv.pdf" download="Maulana Putra Wibawa-resume.pdf">Download CV ↓</a>
+  </div>
+ </div>`;
  return controls(id)+`<div class="field"><h1 aria-label="${groups[id]}">${({tech:'tech',photography:'dokum',audio:'audio'})[id]}</h1>${records(id).map(([key,p],i)=>`<div class="float" style="--delay:-${i*.8}s">${projectTile(key,p)}</div>`).join('')}</div>`;
 }
 // Stop audio immediately, then clear the dialog and restore focus after the exit animation.

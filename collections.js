@@ -15,8 +15,8 @@ const collections = {
   other: {
     cover: photos.personal.at(-1),
     teaser: 'Side projects, hobbies, and experiments.',
-    description: 'Game music, bands, solo recordings, and stage productions.',
-    items: ['game-composer', 'bands', 'personal', 'uiartx', 'prorientation']
+    description: 'Game music, bands, and solo recordings.',
+    items: ['game-composer', 'bands', 'personal']
   }
 };
 const navPaths = {

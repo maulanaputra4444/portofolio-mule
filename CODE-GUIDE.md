@@ -29,7 +29,7 @@ In `models.js`, `showGallery()` places an interactive first slide before the pho
 | Add a project to an orbit | Define the record in `projects`, then add its exact key to the appropriate `collections.js` → `items` array. |
 | Project category descriptions or cropped headings | `collections.js` → `collections` and `categoryType`. The label coordinates use a 385-unit-wide Penpot card. |
 | Social links and board navigation | `app.js` → `socialLinks`, `controls()` and `boardNames`. The visible **experience** board keeps the route ID `milestones` for existing links. |
-| CV text or download | `app.js` → the CV branch in `content()`. The downloadable file is `assets/maulana-cv.pdf`. Update both when revising the CV. |
+| CV preview or download | `app.js` → the CV branch in `content()`. The two links open or download `assets/maulana-cv.pdf`. Render its single page to `assets/maulana-cv.png` whenever the PDF changes. |
 | Colors, layout, cursor or phone spacing | `style.css`. Search by board class. The `--collection-main`, `--collection-work` and `--collection-other` properties feed the cards, highlighted Projects link and Threads backgrounds. |
 
 ## Button sound
